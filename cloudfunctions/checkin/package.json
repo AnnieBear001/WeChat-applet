@@ -1,0 +1,9 @@
+{
+  "name": "checkin",
+  "version": "1.0.0",
+  "description": "通用打卡 — 各模块积分变更统一入口",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

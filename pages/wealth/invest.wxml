@@ -1,0 +1,143 @@
+<!-- 攒钱目标看板 -->
+<view class="page-container content-padded {{appSkinClass}}">
+
+  <view class="balance-card card mt-md">
+    <text class="bal-label">攒钱目标账户</text><text class="bal-amount">{{balance}}</text>
+    <view class="bal-detail mt-sm">
+      <view class="bal-item"><text class="bal-item-label">今日利息</text><text class="bal-item-val text-gold">+{{yesterdayInterest}}</text></view>
+      <view class="bal-item"><text class="bal-item-label">累计收益</text><text class="bal-item-val">{{totalEarned >= 0 ? '+' : ''}}{{totalEarned}}</text></view>
+    </view>
+  </view>
+
+  <!-- ═══════════ 目标列表 ═══════════ -->
+  <view class="card mt-md">
+    <text class="title-md mb-sm">我的攒钱目标</text>
+    <text class="caption mb-sm">每一笔存下的钱，都是自由的砖瓦</text>
+
+    <view wx:if="{{goals.length === 0}}" class="empty-state">
+      <text class="empty-state-icon">🎯</text>
+      <text class="empty-state-text">还没有攒钱目标\n点击下方按钮创建第一个目标吧</text>
+    </view>
+
+    <view wx:for="{{goals}}" wx:key="id" class="goal-card {{item.completed ? 'goal-done' : ''}}">
+      <view class="goal-header">
+        <view class="goal-title-row">
+          <text class="goal-icon">{{item.icon}}</text>
+          <text class="goal-name">{{item.name}}</text>
+          <text wx:if="{{item.completed}}" class="goal-done-tag">达成 ✓</text>
+        </view>
+        <view class="goal-delete" data-id="{{item.id}}" bindtap="deleteGoal">✕</view>
+      </view>
+
+      <!-- 进度条 -->
+      <view class="goal-bar-wrap mt-sm">
+        <view class="goal-bar-fill {{item.completed ? 'bar-gold' : ''}}" style="width: {{item.savedAmount / item.targetAmount * 100 > 100 ? 100 : item.savedAmount / item.targetAmount * 100}}%"></view>
+      </view>
+
+      <view class="flex-between mt-sm">
+        <text class="goal-amount">¥{{item.savedAmount}} / ¥{{item.targetAmount}}</text>
+        <text class="goal-percent {{item.completed ? 'text-gold' : ''}}">{{item.savedAmount / item.targetAmount * 100 > 100 ? 100 : Math.round(item.savedAmount / item.targetAmount * 100)}}%</text>
+      </view>
+
+      <view class="flex-between mt-md">
+        <text class="goal-records caption">{{item.records ? item.records.length : 0}} 笔存入记录</text>
+        <view wx:if="{{!item.completed}}" class="btn btn-black" bindtap="openDeposit" data-id="{{item.id}}" style="padding:10rpx 24rpx;font-size:24rpx;">存入 +5</view>
+        <view wx:else class="goal-done-btn">目标达成 +25</view>
+      </view>
+    </view>
+
+    <!-- 新建目标 -->
+    <view wx:if="{{!showCreateForm}}" class="btn btn-outline mt-md" bindtap="openCreateForm" style="width:100%;">+ 新建目标 +{{10}}</view>
+
+    <!-- 新建表单 -->
+    <view wx:if="{{showCreateForm}}" class="create-form mt-md">
+      <text class="form-title">新建攒钱目标</text>
+
+      <!-- 快速模板 -->
+      <view class="template-row mt-sm">
+        <text class="caption">快速选择：</text>
+        <view class="flex-row flex-wrap mt-xs">
+          <view class="tpl-tag" wx:for="{{templates}}" wx:key="name" data-template="{{item}}" bindtap="pickTemplate">{{item.icon}} {{item.name}}</view>
+        </view>
+      </view>
+
+      <view class="flex-row mt-md">
+        <view class="icon-picker" bindtap="pickIcon">
+          <text class="icon-picker-val">{{goalIcon}}</text>
+        </view>
+        <input class="form-input ml-sm flex-1" value="{{goalName}}" placeholder="目标名称" maxlength="20" bindinput="onGoalNameInput" />
+      </view>
+      <input class="form-input mt-sm" value="{{goalAmount}}" placeholder="目标金额（元）" type="digit" bindinput="onGoalAmountInput" />
+
+      <view class="flex-row mt-md">
+        <view class="btn btn-outline flex-1 mr-sm" bindtap="closeCreateForm">取消</view>
+        <view class="btn btn-black flex-1" bindtap="submitGoal">创建目标 +{{10}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 存入弹窗 -->
+  <view class="modal-mask {{showDepositForm ? 'modal-show' : ''}}" bindtap="closeDeposit"></view>
+  <view class="modal-popup {{showDepositForm ? 'modal-show' : ''}}">
+    <view class="modal-body dep-modal">
+      <text class="dep-title">{{depositGoalName}}</text>
+      <text class="dep-label mt-md">存入金额（元）</text>
+      <input class="dep-input mt-sm" value="{{depositAmount}}" placeholder="0" type="digit" bindinput="onDepositAmount" />
+      <view class="flex-row mt-lg" style="width:100%;">
+        <view class="btn btn-outline flex-1 mr-sm" bindtap="closeDeposit">取消</view>
+        <view class="btn btn-black flex-1" bindtap="submitDeposit">存入 +{{5}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ═══════════ 月历 ═══════════ -->
+  <view class="card mt-md">
+    <view class="flex-between" bindtap="toggleCalendar">
+      <text class="title-md">{{expandCalendar ? monthLabel : '月历视图'}}</text>
+      <text class="caption">{{expandCalendar ? '收起 ▲' : '展开 ▼'}}</text>
+    </view>
+    <view class="collapse {{expandCalendar ? 'collapse-open' : ''}}">
+      <view class="flex-row" style="margin-top:16rpx;">
+        <text class="cal-hd">日</text><text class="cal-hd">一</text><text class="cal-hd">二</text>
+        <text class="cal-hd">三</text><text class="cal-hd">四</text><text class="cal-hd">五</text><text class="cal-hd">六</text>
+      </view>
+      <view class="flex-row" wx:for="{{monthWeeks}}" wx:key="index" wx:for-item="row">
+        <view class="cal-cl {{cell && cell.isToday ? 'cal-td' : ''}} {{cell && cell.status === 'done' ? 'cal-dn' : ''}} {{cell && cell.status === 'missed' && !cell.isPlaceholder ? 'cal-ms' : ''}}"
+          wx:for="{{row}}" wx:key="date" wx:for-item="cell" data-cell="{{cell}}" bindtap="onCalendarTap">
+          <text wx:if="{{cell && cell.dateNum}}" class="cal-nm">{{cell.dateNum}}</text>
+          <text wx:if="{{cell && cell.statusIcon}}" class="cal-ic">{{cell.statusIcon}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 收益明细 + 日详情弹窗 -->
+  <view class="card mt-md">
+    <view class="flex-between" bindtap="toggleLedger">
+      <text class="title-md">收益明细</text>
+      <text class="caption">{{showLedger ? '收起 ▲' : '展开 ▼'}}</text>
+    </view>
+    <view class="collapse {{showLedger ? 'collapse-open' : ''}}">
+      <view wx:if="{{!ledger || ledger.length === 0}}" class="empty-state mt-sm"><text class="empty-state-text">还没有记录</text></view>
+      <view wx:else class="ld-list mt-sm">
+        <view class="ld-item" wx:for="{{ledger}}" wx:key="date">
+          <view class="ld-lf"><text class="ld-dt">{{item.date}}</text><text class="ld-sc {{item.score >= 0 ? 'text-gold' : ''}}">{{item.score >= 0 ? '+' : ''}}{{item.score}}分</text></view>
+          <view class="ld-rg"><text class="ld-in text-gold">利息 +{{item.interest}}</text><text class="ld-bl caption">{{item.balance}}</text></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="modal-mask {{showDayDetail ? 'modal-show' : ''}}" bindtap="closeDayDetail"></view>
+  <view class="modal-popup {{showDayDetail ? 'modal-show' : ''}}">
+    <view class="modal-body dd-modal">
+      <text class="dd-date">{{dayDetail.dateLabel}}</text>
+      <view class="dd-row mt-md"><text class="dd-lb">得分</text><text class="dd-vl {{dayDetail.score >= 0 ? '' : 'sd-dn'}}">{{dayDetail.hasCheckin ? (dayDetail.score >= 0 ? '+' : '') + dayDetail.score + '分' : '未打卡'}}</text></view>
+      <view class="dd-row mt-sm"><text class="dd-lb">当日利息</text><text class="dd-vl text-gold">{{dayDetail.interest > 0 ? '+' + dayDetail.interest : '0'}}</text></view>
+      <view class="dd-row mt-sm"><text class="dd-lb">本金变化</text><text class="dd-vl">{{dayDetail.balanceBefore}} → {{dayDetail.balanceAfter}}</text></view>
+      <view class="btn btn-black mt-lg" bindtap="closeDayDetail" style="width:100%">知道啦</view>
+    </view>
+  </view>
+
+  <view style="height:48rpx"></view>
+</view>

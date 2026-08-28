@@ -1,0 +1,197 @@
+<!-- 自我保护 — 守护你的能量账户 -->
+<view class="page-container content-padded {{appSkinClass}}">
+
+  <view class="balance-card card mt-md">
+    <text class="bal-label">自我保护账户</text><text class="bal-amount">{{balance}}</text>
+    <view class="bal-detail mt-sm">
+      <view class="bal-item"><text class="bal-item-label">今日利息</text><text class="bal-item-val text-gold">+{{yesterdayInterest}}</text></view>
+      <view class="bal-item"><text class="bal-item-label">累计收益</text><text class="bal-item-val">{{totalEarned >= 0 ? '+' : ''}}{{totalEarned}}</text></view>
+    </view>
+  </view>
+
+  <!-- ═══════════ 能量天平 ═══════════ -->
+  <view class="card mt-md">
+    <text class="title-md mb-sm">⚖️ 能量天平</text>
+    <text class="caption mb-sm">选一个人，看看你们的关系是充电还是耗电</text>
+
+    <view class="scale-row mt-sm">
+      <view class="scale-person" bindtap="openPersonPicker">
+        <text wx:if="{{scalePerson}}">{{scalePerson}}</text>
+        <text wx:else class="placeholder">选择一个人 ▸</text>
+      </view>
+    </view>
+
+    <!-- 人选弹窗 -->
+    <view wx:if="{{showPersonPicker}}" class="person-list mt-sm">
+      <view class="person-item" wx:for="{{persons}}" wx:key="*this" data-person="{{item}}" bindtap="selectPerson">{{item}}</view>
+      <view class="person-add" bindtap="addPerson">+ 添加新人选</view>
+    </view>
+
+    <!-- 滑块 -->
+    <view wx:if="{{scalePerson}}" class="scale-slider mt-md">
+      <view class="scale-labels flex-between">
+        <text class="scale-label">🔋 充满能量</text>
+        <text class="scale-label">被掏空 🔋</text>
+      </view>
+      <slider value="{{scaleValue}}" min="0" max="100" block-size="20" activeColor="#000" backgroundColor="#F0F0F0" bindchange="onScaleChange" />
+      <text class="caption text-center mt-sm" style="display:block;">{{scaleValue < 30 ? '这段关系让你充满能量 ✨' : scaleValue < 60 ? '有点消耗，但还可以接受' : '这段关系正在大量消耗你'}}</text>
+      <view wx:if="{{!scaleRecorded}}" class="btn btn-black mt-md" bindtap="recordScale" style="width:100%;">记录这次觉察 +{{5}}</view>
+      <view wx:else class="body-sm text-gold text-center mt-md">已记录 ✓ +{{5}}</view>
+    </view>
+
+    <view wx:if="{{scaleRecords.length > 0}}" class="scale-rec-list mt-md">
+      <text class="caption mb-sm">历史觉察记录</text>
+      <view class="scale-rec-item" wx:for="{{scaleRecords}}" wx:key="_k">
+        <view class="scale-rec-lf">
+          <text class="scale-rec-person">👤 {{item.person}}</text>
+          <text class="scale-rec-val caption">消耗值 {{item.value}}/100</text>
+        </view>
+        <text class="scale-rec-date caption">{{item.date}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ═══════════ 消耗源记录 ═══════════ -->
+  <view class="card mt-md">
+    <text class="title-md mb-sm">📝 消耗源记录</text>
+    <text class="caption mb-sm">我注意到，这段关系让我感到：</text>
+
+    <view class="feel-grid mt-sm">
+      <view class="feel-item {{item.selected ? 'feel-on' : ''}}" wx:for="{{feelOptions}}" wx:key="name" data-feeling="{{item.name}}" bindtap="toggleFeeling">
+        <text class="feel-name">{{item.selected ? '✓ ' : ''}}{{item.name}}</text>
+        <text class="feel-relief">{{item.relief}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{showDrainForm}}" class="drain-form mt-md">
+      <textarea value="{{drainNote}}" placeholder="具体情况（可选）" maxlength="300" bindinput="onDrainNote" auto-height style="width:100%;min-height:100rpx;padding:16rpx;background:#FFF;border-radius:12rpx;line-height:1.6;" />
+      <view class="flex-row mt-md">
+        <view class="btn btn-outline flex-1 mr-sm" bindtap="closeDrainForm">取消</view>
+        <view class="btn btn-black flex-1" bindtap="submitDrain">记录 +{{10}}</view>
+      </view>
+    </view>
+
+    <view wx:else class="mt-md">
+      <view class="flex-between">
+        <text class="body-sm">已有 {{drainCount}} 条记录</text>
+        <view class="btn btn-black" bindtap="openDrainForm" style="padding:10rpx 24rpx;font-size:24rpx;">开始记录 +{{10}}</view>
+      </view>
+
+      <view wx:if="{{drainRecords.length > 0}}" class="drain-rec-list mt-md">
+        <view class="drain-rec-item" wx:for="{{drainRecords}}" wx:key="_k">
+          <text class="drain-rec-date caption">{{item.date}}</text>
+          <view class="drain-rec-tags">
+            <view class="drain-rec-tag" wx:for="{{item.pairs}}" wx:for-item="p" wx:key="name">
+              <text class="drain-rec-name">{{p.name}}</text>
+              <text wx:if="{{p.relief}}" class="drain-rec-relief"> → {{p.relief}}</text>
+            </view>
+          </view>
+          <text wx:if="{{item.note}}" class="drain-rec-note caption">{{item.note}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ═══════════ 边界行动日志 ═══════════ -->
+  <view class="card mt-md">
+    <text class="title-md mb-sm">🛡️ 边界行动日志</text>
+    <text class="caption mb-sm">今天，我为自己做了这件事</text>
+
+    <view wx:if="{{showBoundaryForm}}" class="boundary-form">
+      <textarea value="{{boundaryDesc}}" placeholder="描述你的边界行动" maxlength="300" bindinput="onBoundaryDesc" auto-height style="width:100%;min-height:100rpx;padding:16rpx;background:#FFF;border-radius:12rpx;line-height:1.6;" />
+      <text class="body-sm mt-md" style="display:block;">我感觉：</text>
+      <view class="feel-grid mt-sm">
+        <view class="feel-item {{boundaryFeeling === '松了一口气' ? 'feel-on' : ''}}" data-feeling="松了一口气" bindtap="pickBoundaryFeeling">松了一口气</view>
+        <view class="feel-item {{boundaryFeeling === '有点愧疚' ? 'feel-on' : ''}}" data-feeling="有点愧疚" bindtap="pickBoundaryFeeling">有点愧疚</view>
+        <view class="feel-item {{boundaryFeeling === '很坚定' ? 'feel-on' : ''}}" data-feeling="很坚定" bindtap="pickBoundaryFeeling">很坚定</view>
+        <view class="feel-item {{boundaryFeeling === '轻松' ? 'feel-on' : ''}}" data-feeling="轻松" bindtap="pickBoundaryFeeling">轻松</view>
+        <view class="feel-item {{boundaryFeeling === '解脱' ? 'feel-on' : ''}}" data-feeling="解脱" bindtap="pickBoundaryFeeling">解脱</view>
+        <view class="feel-item {{boundaryFeeling === '平静' ? 'feel-on' : ''}}" data-feeling="平静" bindtap="pickBoundaryFeeling">平静</view>
+      </view>
+      <view class="flex-row mt-md">
+        <view class="btn btn-outline flex-1 mr-sm" bindtap="closeBoundaryForm">取消</view>
+        <view class="btn btn-black flex-1" bindtap="submitBoundary">记录这次行动 +{{20}}</view>
+      </view>
+    </view>
+
+    <view wx:else class="mt-md">
+      <view wx:if="{{boundaryRecords.length > 0}}" class="boundary-list mb-sm">
+        <view class="boundary-item" wx:for="{{boundaryRecords}}" wx:key="date">
+          <text class="boundary-desc">✅ {{item.desc}}</text>
+          <text class="boundary-meta caption">{{item.date}} · {{item.feeling}}</text>
+        </view>
+      </view>
+      <view class="btn btn-black" bindtap="openBoundaryForm" style="width:100%;">记录边界行动 +{{20}}</view>
+    </view>
+  </view>
+
+  <!-- ═══════════ 情绪溯源提示 ═══════════ -->
+  <view wx:if="{{traceMode}}" class="card-light mt-md" style="text-align:center;">
+    <text class="title-md">💡 情绪溯源</text>
+    <text class="body-sm mt-sm" style="display:block;">检测到你在心理模块记录了情绪波动</text>
+    <text class="caption mt-sm" style="display:block;">这个情绪和某段关系有关吗？</text>
+    <view class="flex-row mt-md">
+      <view class="btn btn-outline flex-1 mr-sm" bindtap="dismissTrace">不是，和关系无关</view>
+      <view class="btn btn-black flex-1" bindtap="doTrace">是的，+{{15}}</view>
+    </view>
+  </view>
+
+  <!-- 月历+收益+弹窗 -->
+  <view class="card mt-md">
+    <view class="flex-between" bindtap="toggleCalendar">
+      <text class="title-md">{{expandCalendar ? monthLabel : '月历视图'}}</text>
+      <text class="caption">{{expandCalendar ? '收起 ▲' : '展开 ▼'}}</text>
+    </view>
+    <view class="collapse {{expandCalendar ? 'collapse-open' : ''}}">
+      <view class="flex-row" style="margin-top:16rpx;">
+        <text class="cal-hd">日</text><text class="cal-hd">一</text><text class="cal-hd">二</text><text class="cal-hd">三</text><text class="cal-hd">四</text><text class="cal-hd">五</text><text class="cal-hd">六</text>
+      </view>
+      <view class="flex-row" wx:for="{{monthWeeks}}" wx:key="index" wx:for-item="row">
+        <view class="cal-cl {{cell && cell.isToday ? 'cal-td' : ''}} {{cell && cell.status === 'done' ? 'cal-dn' : ''}} {{cell && cell.status === 'missed' && !cell.isPlaceholder ? 'cal-ms' : ''}}" wx:for="{{row}}" wx:key="date" wx:for-item="cell" data-cell="{{cell}}" bindtap="onCalendarTap">
+          <text wx:if="{{cell && cell.dateNum}}" class="cal-nm">{{cell.dateNum}}</text>
+          <text wx:if="{{cell && cell.statusIcon}}" class="cal-ic">{{cell.statusIcon}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card mt-md">
+    <view class="flex-between" bindtap="toggleLedger">
+      <text class="title-md">收益明细</text><text class="caption">{{showLedger ? '收起 ▲' : '展开 ▼'}}</text>
+    </view>
+    <view class="collapse {{showLedger ? 'collapse-open' : ''}}">
+      <view wx:if="{{!ledger || ledger.length === 0}}" class="empty-state mt-sm"><text class="empty-state-text">还没有记录</text></view>
+      <view wx:else class="ld-list mt-sm">
+        <view class="ld-item" wx:for="{{ledger}}" wx:key="date">
+          <view class="ld-lf"><text class="ld-dt">{{item.date}}</text><text class="ld-sc {{item.score >= 0 ? 'text-gold' : ''}}">{{item.score >= 0 ? '+' : ''}}{{item.score}}分</text></view>
+          <view class="ld-rg"><text class="ld-in text-gold">利息 +{{item.interest}}</text><text class="ld-bl caption">{{item.balance}}</text></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="modal-mask {{showDayDetail ? 'modal-show' : ''}}" bindtap="closeDayDetail"></view>
+  <view class="modal-popup {{showDayDetail ? 'modal-show' : ''}}">
+    <view class="modal-body dd-modal">
+      <text class="dd-date">{{dayDetail.dateLabel}}</text>
+      <view class="dd-row mt-md"><text class="dd-lb">得分</text><text class="dd-vl {{dayDetail.score >= 0 ? '' : 'sd-dn'}}">{{dayDetail.hasCheckin ? (dayDetail.score >= 0 ? '+' : '') + dayDetail.score + '分' : '未打卡'}}</text></view>
+      <view class="dd-row mt-sm"><text class="dd-lb">当日利息</text><text class="dd-vl text-gold">{{dayDetail.interest > 0 ? '+' + dayDetail.interest : '0'}}</text></view>
+      <view class="dd-row mt-sm"><text class="dd-lb">本金变化</text><text class="dd-vl">{{dayDetail.balanceBefore}} → {{dayDetail.balanceAfter}}</text></view>
+      <view class="btn btn-black mt-lg" bindtap="closeDayDetail" style="width:100%">知道啦</view>
+    </view>
+  </view>
+
+  <view class="modal-mask {{showAddPerson ? 'modal-show' : ''}}" bindtap="closeAddPerson"></view>
+  <view class="modal-popup {{showAddPerson ? 'modal-show' : ''}}">
+    <view class="modal-body">
+      <text class="title-md">添加人选</text>
+      <textarea class="person-input mt-md" value="{{newPersonName}}" placeholder="例如：可恶老板" maxlength="20" bindinput="onNewPersonInput" auto-height />
+      <view class="flex-row mt-md">
+        <view class="btn btn-outline flex-1 mr-sm" bindtap="closeAddPerson">取消</view>
+        <view class="btn btn-black flex-1" bindtap="confirmAddPerson">确定</view>
+      </view>
+    </view>
+  </view>
+
+  <view style="height:48rpx"></view>
+</view>

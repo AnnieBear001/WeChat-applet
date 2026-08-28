@@ -1,0 +1,9 @@
+{
+  "name": "exchange",
+  "version": "1.0.0",
+  "description": "积分兑换 — 事务校验防超兑",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

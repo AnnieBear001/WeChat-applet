@@ -1,0 +1,51 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/health/index",
+    "pages/health/sleep",
+    "pages/health/diet",
+    "pages/health/exercise",
+    "pages/health/psychology",
+    "pages/wealth/index",
+    "pages/wealth/study",
+    "pages/wealth/creation",
+    "pages/wealth/invest",
+    "pages/relations/index",
+    "pages/relations/family",
+    "pages/relations/friends",
+    "pages/relations/colleagues",
+    "pages/relations/defend",
+    "pages/profile/index",
+    "pages/shop/index",
+    "pages/leaderboard/index",
+    "pages/sleep/index",
+    "pages/history/index",
+    "pages/about/index",
+    "pages/redeem/index",
+    "pages/analytics/index"
+  ],
+  "lazyCodeLoading": "requiredComponents",
+  "window": {
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "GAN — 开干吧少女",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FFFFFF",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#000000",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页", "iconPath": "images/tabbar/home.png", "selectedIconPath": "images/tabbar/home-active.png" },
+      { "pagePath": "pages/health/index", "text": "健康", "iconPath": "images/tabbar/health.png", "selectedIconPath": "images/tabbar/health-active.png" },
+      { "pagePath": "pages/wealth/index", "text": "财富", "iconPath": "images/tabbar/wealth.png", "selectedIconPath": "images/tabbar/wealth-active.png" },
+      { "pagePath": "pages/relations/index", "text": "关系", "iconPath": "images/tabbar/relations.png", "selectedIconPath": "images/tabbar/relations-active.png" },
+      { "pagePath": "pages/profile/index", "text": "我的", "iconPath": "images/tabbar/profile.png", "selectedIconPath": "images/tabbar/profile-active.png" }
+    ]
+  },
+  "cloud": true,
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

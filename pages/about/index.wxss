@@ -1,0 +1,16 @@
+.about-g { width: 96rpx; height: 96rpx; border-radius: 50%; background: #000; display: flex; align-items: center; justify-content: center; margin: 0 auto 16rpx; box-shadow: 0 4rpx 20rpx rgba(0,0,0,0.1); position: relative; }
+.about-g::after { content: ''; position: absolute; top: 12rpx; right: -4rpx; width: 30rpx; height: 30rpx; background: var(--cFF); border-radius: 0 30rpx 0 0; transform: rotate(-15deg); }
+.about-g-letter { font-size: 50rpx; font-weight: 700; color: #FFF; margin-left: -4rpx; }
+.about-brand { display: block; text-align: center; font-size: 28rpx; font-weight: 700; color: var(--c0); letter-spacing: 8rpx; margin-bottom: 6rpx; }
+.about-cn { display: block; text-align: center; font-size: 36rpx; font-weight: 700; color: var(--c0); margin-bottom: 6rpx; }
+.about-vision { display: block; text-align: center; font-size: 24rpx; color: var(--c9); }
+.about-letter { width: 48rpx; height: 48rpx; border-radius: 50%; background: #000; display: flex; align-items: center; justify-content: center; font-size: 28rpx; font-weight: 700; color: #FFF; margin-bottom: 12rpx; }
+.about-row { padding: 10rpx 0; border-bottom: 1rpx solid var(--cF5); }
+.about-row:last-child { border-bottom: 0; }
+.about-word { display: block; font-size: 26rpx; font-weight: 600; color: var(--c3); }
+.about-desc { display: block; font-size: 24rpx; color: var(--c9); margin-top: 2rpx; }
+.about-statement { }
+.about-statement-line { display: block; font-size: 28rpx; color: var(--c3); line-height: 2; }
+.about-statement-end { font-size: 26rpx; font-weight: 600; color: #D4AF37; }
+.mt-md { margin-top: 24rpx; } .mt-lg { margin-top: 32rpx; } .mt-sm { margin-top: 16rpx; } .mb-sm { margin-bottom: 16rpx; }
+.text-gold { color: #D4AF37; }

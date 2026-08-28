@@ -1,0 +1,78 @@
+<!-- GAN商城 — 云开发版 -->
+<view class="page-container content-padded {{appSkinClass}}">
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-state mt-lg">
+    <text class="loading-icon">⏳</text>
+    <text class="loading-text">加载商品中...</text>
+  </view>
+
+  <!-- 商品列表 -->
+  <view wx:else>
+    <view class="page-header">
+      <text class="page-header-title">GAN商城</text>
+      <text class="page-header-subtitle">可用积分：{{totalAvailable}}</text>
+    </view>
+
+    <view class="shop-grid">
+      <view
+        wx:for="{{items}}"
+        wx:key="_id"
+        wx:for-item="gift"
+        wx:for-index="idx"
+        class="shop-item card"
+        data-item="{{gift}}"
+        bindtap="onTap"
+      >
+        <text class="shop-icon">{{gift.icon}}</text>
+        <text class="shop-name">{{gift.name}}</text>
+        <text class="shop-cost">{{gift.cost}} 积分</text>
+
+        <!-- 已拥有角标：用 wxs 或直接用 gift._id 精确匹配 -->
+        <block wx:if="{{ownedIds.length > 0}}">
+          <text wx:if="{{ownedIds.indexOf(gift._id) > -1 || ownedIds.indexOf(gift.id) > -1}}" class="owned-tag">已拥有</text>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <!-- 确认兑换弹窗 -->
+  <view class="modal-mask {{showConfirm ? 'modal-show' : ''}}" bindtap="closeConfirm"></view>
+  <view class="modal-popup {{showConfirm ? 'modal-show' : ''}}">
+    <view class="modal-body shop-pop">
+      <text class="shop-pop-icon">{{confirmItem.icon}}</text>
+      <text class="shop-pop-title">确认兑换</text>
+      <text class="shop-pop-name">{{confirmItem.name}}</text>
+      <text class="shop-pop-cost">消耗 {{confirmItem.cost}} 积分</text>
+      <text class="shop-pop-hint">将从 11 个子账户等比例扣除</text>
+      <view class="flex-row mt-lg" style="width:100%;">
+        <view class="btn btn-outline flex-1 mr-sm" bindtap="closeConfirm">再想想</view>
+        <view class="btn btn-black flex-1" bindtap="confirm">确认兑换</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 兑换成功弹窗 -->
+  <view class="modal-mask {{showSuccess ? 'modal-show' : ''}}" bindtap="closeSuccess"></view>
+  <view class="modal-popup {{showSuccess ? 'modal-show' : ''}}">
+    <view class="modal-body shop-pop">
+      <text class="shop-pop-icon">{{successItem.icon}}</text>
+      <text class="shop-pop-title">🎉 兑换成功！</text>
+      <text class="shop-pop-desc">「{{successItem.name}}」已生效\n消耗 {{successItem.cost}} 积分</text>
+      <view class="btn btn-black mt-lg" bindtap="closeSuccess" style="width:100%">太棒了</view>
+    </view>
+  </view>
+
+  <!-- 兑换失败弹窗 -->
+  <view class="modal-mask {{showFail ? 'modal-show' : ''}}" bindtap="closeFail"></view>
+  <view class="modal-popup {{showFail ? 'modal-show' : ''}}">
+    <view class="modal-body shop-pop">
+      <text class="shop-pop-icon">💰</text>
+      <text class="shop-pop-title">积分不足</text>
+      <text class="shop-pop-desc">{{failMsg}}</text>
+      <view class="btn btn-black mt-lg" bindtap="closeFail" style="width:100%">知道啦</view>
+    </view>
+  </view>
+
+  <view style="height:48rpx"></view>
+</view>

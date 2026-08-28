@@ -1,0 +1,46 @@
+<view class="page-container content-padded {{appSkinClass}}">
+  <view class="page-header"><text class="page-header-title">历史记录</text><text class="page-header-subtitle">查看每一天的打卡详情</text></view>
+
+  <view wx:for="{{months}}" wx:key="label" class="card mt-md">
+    <text class="cal-title">{{item.label}}</text>
+    <view class="cal-row cal-head mt-sm">
+      <text class="cal-hd">日</text><text class="cal-hd">一</text><text class="cal-hd">二</text>
+      <text class="cal-hd">三</text><text class="cal-hd">四</text><text class="cal-hd">五</text><text class="cal-hd">六</text>
+    </view>
+    <view class="cal-row" wx:for="{{item.rows}}" wx:key="index" wx:for-item="row">
+      <view class="cal-cl {{cell && cell.isPlaceholder ? '' : 'cal-rl'}} {{cell && cell.isToday ? 'cal-td' : ''}} {{cell && cell.active ? 'cal-dn' : ''}}"
+        wx:for="{{row}}" wx:key="index" wx:for-item="cell"
+        data-date="{{cell && cell.date}}" bindtap="onDayTap">
+        <text wx:if="{{cell && cell.dateNum}}" class="cal-nm">{{cell.dateNum}}</text>
+        <text wx:if="{{cell && cell.active && cell.dayScore}}" class="cal-sc {{cell.dayScore > 0 ? 'cal-sc-pos' : 'cal-sc-neg'}}">{{cell.dayScore > 0 ? '+' : ''}}{{cell.dayScore}}</text>
+        <text wx:if="{{cell && cell.active && !cell.dayScore}}" class="cal-dot">·</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!months || months.length === 0}}" class="empty-state mt-lg">
+    <text class="empty-state-text">还没有任何打卡记录</text>
+  </view>
+
+  <view style="height:48rpx"></view>
+
+  <!-- 日详情弹窗 -->
+  <view class="modal-mask {{detail ? 'modal-show' : ''}}" bindtap="closeDetail"></view>
+  <view class="modal-popup {{detail ? 'modal-show' : ''}}">
+    <view class="modal-body det-modal">
+      <text class="det-title">{{detail.dateLabel || detail.date}}</text>
+      <view class="det-grid mt-md">
+        <view class="det-item" wx:for="{{detail.details}}" wx:key="name">
+          <text class="det-icon">{{item.icon}}</text>
+          <text class="det-name">{{item.name}}</text>
+          <view class="det-lines">
+            <text wx:if="{{item.active}}" class="det-sc {{item.score >= 0 ? 'text-gold' : ''}}">{{item.score >= 0 ? '+' : ''}}{{item.score}}分</text>
+            <text wx:else class="det-sc" style="color:#CCC;">—</text>
+            <text wx:if="{{item.interest > 0}}" class="det-int">利息 +{{item.interest}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="btn btn-black mt-lg" bindtap="closeDetail" style="width:100%">关闭</view>
+    </view>
+  </view>
+</view>

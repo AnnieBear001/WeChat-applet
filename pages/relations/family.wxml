@@ -1,0 +1,68 @@
+<!-- 家人模块 — 高质量爱的账户 -->
+<view class="page-container content-padded {{appSkinClass}}">
+  <view class="balance-card card mt-md"><text class="bal-label">家人账户</text><text class="bal-amount">{{balance}}</text>
+    <view class="bal-detail mt-sm"><view class="bal-item"><text class="bal-item-label">今日利息</text><text class="bal-item-val text-gold">+{{yesterdayInterest}}</text></view>
+      <view class="bal-item"><text class="bal-item-label">累计收益</text><text class="bal-item-val">{{totalEarned >= 0 ? '+' : ''}}{{totalEarned}}</text></view></view></view>
+
+  <view class="card mt-md"><text class="title-md mb-sm">每周主动联系</text>
+    <text class="caption" style="display:block;margin-bottom:12rpx;">电话/视频联系家人（非微信语音条）</text>
+    <view wx:if="{{callDone}}" class="badge badge-gold" style="padding:12rpx 28rpx;font-size:26rpx;">已完成 ✓ +{{15}}</view>
+    <view wx:else class="btn btn-black" bindtap="onCall" style="width:100%;">拨打电话/视频 +{{15}}</view></view>
+
+  <view class="card mt-md"><text class="title-md mb-sm">记住重要日子</text>
+    <text class="caption" style="display:block;margin-bottom:12rpx;">家人生日、纪念日或重要需求，主动问候</text>
+    <view wx:if="{{rememberDone}}" class="badge badge-gold" style="padding:12rpx 28rpx;font-size:26rpx;">已问候 ✓ +{{20}}</view>
+    <view wx:else class="btn btn-black" bindtap="onRemember" style="width:100%;">记住并问候 +{{20}}</view></view>
+
+  <!-- ═══════════ 月历 ═══════════ -->
+  <view class="card mt-md">
+    <view class="flex-between" bindtap="toggleCalendar">
+      <text class="title-md">{{expandCalendar ? monthLabel : '月历视图'}}</text>
+      <text class="caption">{{expandCalendar ? '收起 ▲' : '展开 ▼'}}</text>
+    </view>
+    <view class="collapse {{expandCalendar ? 'collapse-open' : ''}}">
+      <view class="flex-row" style="margin-top:16rpx;">
+        <text class="cal-hd">日</text><text class="cal-hd">一</text><text class="cal-hd">二</text>
+        <text class="cal-hd">三</text><text class="cal-hd">四</text><text class="cal-hd">五</text><text class="cal-hd">六</text>
+      </view>
+      <view class="flex-row" wx:for="{{monthWeeks}}" wx:key="index" wx:for-item="row">
+        <view class="cal-cl {{cell && cell.isToday ? 'cal-td' : ''}} {{cell && cell.status === 'done' ? 'cal-dn' : ''}} {{cell && cell.status === 'missed' && !cell.isPlaceholder ? 'cal-ms' : ''}}"
+          wx:for="{{row}}" wx:key="date" wx:for-item="cell"
+          data-cell="{{cell}}" bindtap="onCalendarTap">
+          <text wx:if="{{cell && cell.dateNum}}" class="cal-nm">{{cell.dateNum}}</text>
+          <text wx:if="{{cell && cell.statusIcon}}" class="cal-ic">{{cell.statusIcon}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ═══════════ 收益明细 ═══════════ -->
+  <view class="card mt-md">
+    <view class="flex-between" bindtap="toggleLedger">
+      <text class="title-md">收益明细</text>
+      <text class="caption">{{showLedger ? '收起 ▲' : '展开 ▼'}}</text>
+    </view>
+    <view class="collapse {{showLedger ? 'collapse-open' : ''}}">
+      <view wx:if="{{!ledger || ledger.length === 0}}" class="empty-state mt-sm"><text class="empty-state-text">还没有记录</text></view>
+      <view wx:else class="ld-list mt-sm">
+        <view class="ld-item" wx:for="{{ledger}}" wx:key="date">
+          <view class="ld-lf"><text class="ld-dt">{{item.date}}</text><text class="ld-sc {{item.score >= 0 ? 'text-gold' : ''}}">{{item.score >= 0 ? '+' : ''}}{{item.score}}分</text></view>
+          <view class="ld-rg"><text class="ld-in text-gold">利息 +{{item.interest}}</text><text class="ld-bl caption">{{item.balance}}</text></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ═══════════ 日详情弹窗 ═══════════ -->
+  <view class="modal-mask {{showDayDetail ? 'modal-show' : ''}}" bindtap="closeDayDetail"></view>
+  <view class="modal-popup {{showDayDetail ? 'modal-show' : ''}}">
+    <view class="modal-body dd-modal">
+      <text class="dd-date">{{dayDetail.dateLabel}}</text>
+      <view class="dd-row mt-md"><text class="dd-lb">得分</text><text class="dd-vl {{dayDetail.score >= 0 ? '' : 'sd-dn'}}">{{dayDetail.hasCheckin ? (dayDetail.score >= 0 ? '+' : '') + dayDetail.score + '分' : '未打卡'}}</text></view>
+      <view class="dd-row mt-sm"><text class="dd-lb">当日利息</text><text class="dd-vl text-gold">{{dayDetail.interest > 0 ? '+' + dayDetail.interest : '0'}}</text></view>
+      <view class="dd-row mt-sm"><text class="dd-lb">本金变化</text><text class="dd-vl">{{dayDetail.balanceBefore}} → {{dayDetail.balanceAfter}}</text></view>
+      <view class="btn btn-black mt-lg" bindtap="closeDayDetail" style="width:100%">知道啦</view>
+    </view>
+  </view>
+
+</view>

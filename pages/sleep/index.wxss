@@ -1,0 +1,35 @@
+/**
+ * 要睡了吗？— 深色主题
+ */
+.sleep-page { min-height: 100vh; background: #000000; display: flex; flex-direction: column; align-items: center; padding-top: 60rpx; padding-bottom: 80rpx; }
+
+.sleep-top { width: 100%; padding: 48rpx 48rpx 32rpx; text-align: center; }
+.sleep-label { font-size: 26rpx; color: rgba(255,255,255,0.4); display: block; }
+.sleep-time-display { display: flex; align-items: baseline; justify-content: center; margin-top: 28rpx; }
+.sleep-h, .sleep-m { font-size: 120rpx; font-weight: 300; color: rgba(255,255,255,0.88); line-height: 1; letter-spacing: 6rpx; }
+.sleep-colon { font-size: 72rpx; font-weight: 300; color: rgba(255,255,255,0.25); margin: 0 4rpx; }
+.sleep-hint { display: block; font-size: 22rpx; color: rgba(255,255,255,0.2); margin-top: 16rpx; }
+.sleep-done-tag { margin-top: 24rpx; padding: 10rpx 28rpx; background: rgba(255,255,255,0.06); border: 1rpx solid rgba(255,255,255,0.1); border-radius: 20rpx; font-size: 26rpx; color: rgba(255,255,255,0.65); }
+
+.sleep-core { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40rpx 0; }
+.sleep-btn { width: 320rpx; height: 320rpx; border-radius: 50%; background: var(--cFF); display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8rpx 48rpx rgba(255,255,255,0.15); transition: transform 0.15s; }
+.sleep-btn:active { transform: scale(0.95); }
+.sleep-btn.disabled { opacity: 0.4; pointer-events: none; }
+.sleep-btn-moon { font-size: 60rpx; margin-bottom: 16rpx; }
+.sleep-btn-text { font-size: 44rpx; font-weight: 700; color: var(--c0); letter-spacing: 4rpx; }
+.sleep-skip { margin-top: 48rpx; padding: 12rpx 24rpx; }
+.sleep-skip text { font-size: 26rpx; color: rgba(255,255,255,0.25); }
+
+.sleep-tips { width: 640rpx; background: rgba(255,255,255,0.04); border-radius: 28rpx; overflow: hidden; }
+.sleep-tips-head { display: flex; justify-content: space-between; padding: 24rpx 28rpx; font-size: 26rpx; color: rgba(255,255,255,0.55); }
+.tips-card { padding: 18rpx 28rpx; background: rgba(255,255,255,0.03); margin: 0 28rpx 16rpx; border-radius: 16rpx; }
+.tips-title { display: block; font-size: 26rpx; font-weight: 600; color: rgba(255,255,255,0.65); margin-bottom: 8rpx; }
+.tips-text { display: block; font-size: 24rpx; color: rgba(255,255,255,0.35); line-height: 1.7; }
+
+.result-modal { display: flex; flex-direction: column; align-items: center; }
+.result-icon { font-size: 64rpx; margin-bottom: 12rpx; }
+.result-title { font-size: 32rpx; font-weight: 600; color: var(--c0); text-align: center; }
+.result-desc { font-size: 26rpx; color: var(--c6); text-align: center; margin-top: 10rpx; line-height: 1.7; }
+.result-change { font-size: 28rpx; color: var(--c3); text-align: center; margin-top: 16rpx; font-weight: 600; }
+
+.mt-xs { margin-top: 8rpx; } .mt-sm { margin-top: 16rpx; } .mt-lg { margin-top: 32rpx; }

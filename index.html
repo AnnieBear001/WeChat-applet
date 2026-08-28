@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAN — 开干吧少女！</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  :root {
+    --b: #000; --w: #fff; --g: #D4AF37; --d3: #1a1a1a;
+    --d6: #555; --d9: #999; --f5: #f5f5f5;
+    --max-w: 1120px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    color: var(--d3); background: var(--w); line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ═══════════ NAV ═══════════ */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    padding: 0 24px; height: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-g { width: 32px; height: 32px; border-radius: 50%; background: var(--b); display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: var(--w); }
+  .nav-brand { font-size: 18px; font-weight: 700; color: var(--b); letter-spacing: 2px; }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { font-size: 14px; color: var(--d6); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--b); }
+
+  /* ═══════════ SECTIONS ═══════════ */
+  section { padding: 120px 24px; max-width: var(--max-w); margin: 0 auto; }
+
+  .sec-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: 4px; color: var(--g); text-transform: uppercase; margin-bottom: 16px; }
+
+  .sec-title { font-size: clamp(36px, 5vw, 56px); font-weight: 900; color: var(--b); line-height: 1.1; letter-spacing: -1px; margin-bottom: 24px; }
+
+  .sec-desc { font-size: 18px; color: var(--d6); max-width: 640px; line-height: 1.8; }
+
+  /* ═══════════ HERO ═══════════ */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 120px 24px 80px; background: var(--w);
+    position: relative; overflow: hidden;
+  }
+  .hero-g {
+    width: 140px; height: 140px; border-radius: 50%; background: var(--b);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 40px; position: relative;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    animation: float 6s ease-in-out infinite;
+  }
+  .hero-g::after {
+    content: ''; position: absolute; top: 18px; right: -10px;
+    width: 50px; height: 50px; background: var(--w);
+    border-radius: 0 50px 0 0; transform: rotate(-18deg);
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .hero-g-letter { font-size: 80px; font-weight: 900; color: var(--w); letter-spacing: -3px; margin-left: -8px; }
+
+  .hero-en { font-size: 18px; font-weight: 700; letter-spacing: 16px; color: var(--d6); margin-bottom: 12px; }
+  .hero-cn { font-size: clamp(48px, 7vw, 72px); font-weight: 900; color: var(--b); letter-spacing: -1px; line-height: 1.05; margin-bottom: 16px; }
+  .hero-tagline { font-size: 20px; color: var(--d6); font-weight: 400; margin-bottom: 28px; }
+  .hero-motto {
+    display: inline-block; padding: 12px 36px; background: var(--b);
+    color: var(--w); border-radius: 40px; font-size: 16px; font-weight: 700;
+    letter-spacing: 2px; transition: transform 0.2s;
+  }
+  .hero-motto:hover { transform: scale(1.05); }
+  .hero-scroll {
+    position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+    font-size: 13px; color: var(--d9); letter-spacing: 2px;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ═══════════ PHILOSOPHY ═══════════ */
+  .phil { background: var(--b); color: var(--w); max-width: none; }
+  .phil .sec-label, .phil .sec-title { color: var(--g); }
+  .phil .sec-desc { color: rgba(255,255,255,0.65); }
+  .phil-block { max-width: var(--max-w); margin: 0 auto; }
+  .phil-statement {
+    margin-top: 60px; font-size: clamp(22px, 3.5vw, 32px); font-weight: 500;
+    line-height: 1.75; color: rgba(255,255,255,0.82);
+    max-width: 780px;
+  }
+  .phil-statement em { color: var(--g); font-style: normal; font-weight: 600; }
+  .phil-highlight {
+    margin-top: 40px; font-size: 20px; font-weight: 700;
+    color: var(--g); letter-spacing: 1px;
+  }
+
+  /* ═══════════ GAN LETTERS ═══════════ */
+  .letters { background: var(--f5); max-width: none; }
+  .letters-inner { max-width: var(--max-w); margin: 0 auto; }
+  .letter-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 56px; }
+  .letter-group { }
+  .letter-big { width: 72px; height: 72px; border-radius: 50%; background: var(--b); display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 900; color: var(--w); margin-bottom: 24px; }
+  .letter-item { padding: 14px 0; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .letter-item:last-child { border-bottom: 0; }
+  .letter-word { display: block; font-size: 24px; font-weight: 700; color: var(--b); margin-bottom: 4px; }
+  .letter-desc { display: block; font-size: 15px; color: var(--d6); line-height: 1.5; }
+
+  /* ═══════════ PILLARS ═══════════ */
+  .pillars-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+  .pillar { padding: 48px 32px; background: var(--w); border: 1px solid var(--f5); border-radius: 24px; transition: transform 0.3s, box-shadow 0.3s; }
+  .pillar:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,0.06); }
+  .pillar-icon { font-size: 48px; margin-bottom: 20px; }
+  .pillar-title { font-size: 22px; font-weight: 700; color: var(--b); margin-bottom: 8px; }
+  .pillar-sub { font-size: 15px; color: var(--g); font-weight: 600; margin-bottom: 16px; }
+  .pillar-text { font-size: 15px; color: var(--d6); line-height: 1.7; }
+
+  /* ═══════════ FEATURE GOALS ═══════════ */
+  .feat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 56px; }
+  .feat { padding: 36px 32px; border-left: 3px solid var(--b); transition: border-color 0.3s; }
+  .feat:hover { border-color: var(--g); }
+  .feat-name { font-size: 18px; font-weight: 700; color: var(--b); margin-bottom: 6px; }
+  .feat-goal { font-size: 15px; color: var(--g); font-weight: 600; margin-bottom: 10px; }
+  .feat-desc { font-size: 14px; color: var(--d6); line-height: 1.7; }
+
+  /* ═══════════ HOW IT WORKS ═══════════ */
+  .how { background: var(--b); color: var(--w); max-width: none; }
+  .how-inner { max-width: var(--max-w); margin: 0 auto; }
+  .how .sec-label, .how .sec-title { color: var(--g); }
+  .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 56px; }
+  .how-step { text-align: center; }
+  .how-num { font-size: 64px; font-weight: 900; color: var(--g); line-height: 1; margin-bottom: 12px; }
+  .how-title { font-size: 18px; font-weight: 700; color: var(--w); margin-bottom: 10px; }
+  .how-text { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+
+  /* ═══════════ CTA ═══════════ */
+  .cta {
+    text-align: center; padding: 160px 24px;
+    max-width: 720px; margin: 0 auto;
+  }
+  .cta-g { width: 80px; height: 80px; border-radius: 50%; background: var(--b); display: inline-flex; align-items: center; justify-content: center; font-size: 44px; font-weight: 900; color: var(--w); margin-bottom: 32px; position: relative; }
+  .cta-g::after { content: ''; position: absolute; top: 10px; right: -5px; width: 28px; height: 28px; background: var(--w); border-radius: 0 28px 0 0; transform: rotate(-18deg); }
+  .cta-title { font-size: clamp(32px, 5vw, 48px); font-weight: 900; color: var(--b); line-height: 1.15; margin-bottom: 20px; }
+  .cta-sub { font-size: 18px; color: var(--d6); margin-bottom: 40px; line-height: 1.7; }
+  .cta-btn {
+    display: inline-block; padding: 18px 48px; background: var(--b); color: var(--w);
+    border-radius: 40px; font-size: 16px; font-weight: 700; letter-spacing: 1px;
+    text-decoration: none; transition: all 0.3s;
+  }
+  .cta-btn:hover { background: var(--d3); transform: scale(1.04); }
+
+  /* ═══════════ FOOTER ═══════════ */
+  footer {
+    padding: 48px 24px; text-align: center; border-top: 1px solid var(--f5);
+  }
+  .footer-text { font-size: 13px; color: var(--d9); line-height: 1.8; }
+
+  /* ═══════════ RESPONSIVE ═══════════ */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .letter-groups { grid-template-columns: 1fr; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .feat-grid { grid-template-columns: 1fr; }
+    .how-grid { grid-template-columns: 1fr; }
+    section { padding: 80px 20px; }
+    .phil-statement { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ═══════════ NAV ═══════════ -->
+  <nav>
+    <div class="nav-logo">
+      <div class="nav-g">G</div>
+      <span class="nav-brand">GAN</span>
+    </div>
+    <div class="nav-links">
+      <a href="#philosophy">品牌理念</a>
+      <a href="#pillars">成长维度</a>
+      <a href="#features">功能目标</a>
+      <a href="#how">如何运作</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-g"><span class="hero-g-letter">G</span></div>
+    <p class="hero-en">GAN</p>
+    <h1 class="hero-cn">开干吧少女！</h1>
+    <p class="hero-tagline">经营健康、财富与爱，时间会给你复利。</p>
+    <span class="hero-motto">GAN就完了</span>
+    <p style="font-size:12px;color:var(--d9);margin-top:12px;">Created by Annie Bear & Skylar Mitchell · 2026</p>
+    <p class="hero-scroll">↓ 了解品牌故事</p>
+  </section>
+
+  <!-- ═══════════ PHILOSOPHY ═══════════ -->
+  <section class="phil" id="philosophy">
+    <div class="phil-block">
+      <span class="sec-label">Brand Philosophy</span>
+      <h2 class="sec-title">Gain A New You</h2>
+      <p class="sec-desc">一个为年轻女性打造的游戏化成长系统。我们不靠灌输，不制造焦虑，只用微小的每日行动，让复利替你改变。</p>
+
+      <div class="phil-statement">
+        <p>开干吧少女，英文名 <em>GAN</em>。</p>
+        <p style="margin-top:18px;">GAN 取自"干"的拼音，也寓意 <em>Gain A New You</em> —— 获得一个全新的自己。</p>
+        <p style="margin-top:18px;">
+          我们相信，<br>
+          <em>健康</em> 是复利的第一载体，<br>
+          <em>财富</em> 是自由的底气，<br>
+          <em>爱</em> 是不成为孤岛的答案。
+        </p>
+        <p style="margin-top:18px;">不等待、不拖延、不内耗。</p>
+        <p style="margin-top:18px;">开干，时间会给你回报。</p>
+      </div>
+
+      <p class="phil-highlight">GAN 是行动，GAN 是获得，GAN 是一个更好的你，正在发生。</p>
+    </div>
+  </section>
+
+  <!-- ═══════════ GAN LETTERS ═══════════ -->
+  <section class="letters" id="letters">
+    <div class="letters-inner">
+      <span class="sec-label">The Meaning</span>
+      <h2 class="sec-title">字母背后的深度</h2>
+      <p class="sec-desc">GAN 三个字母，九个单词。每一个单词，都对应着成长路上的一步。这不仅仅是品牌符号，更是你每日行动的指南。</p>
+
+      <div class="letter-groups">
+        <div class="letter-group">
+          <div class="letter-big">G</div>
+          <div class="letter-item">
+            <span class="letter-word">G = Girl</span>
+            <span class="letter-desc">你是少女本人，这个项目为你而生，专属女性成长体系</span>
+          </div>
+          <div class="letter-item">
+            <span class="letter-word">G = Go</span>
+            <span class="letter-desc">你正在出发，即刻行动是打破内耗的第一要义</span>
+          </div>
+          <div class="letter-item">
+            <span class="letter-word">G = Gain</span>
+            <span class="letter-desc">你会得到复利，所有坚持都会被时间回报、积累沉淀</span>
+          </div>
+        </div>
+        <div class="letter-group">
+          <div class="letter-big">A</div>
+          <div class="letter-item">
+            <span class="letter-word">A = Action</span>
+            <span class="letter-desc">落地行动、拒绝废话，以实干代替焦虑</span>
+          </div>
+          <div class="letter-item">
+            <span class="letter-word">A = Alive</span>
+            <span class="letter-desc">活出生命力，摆脱麻木内耗，持续鲜活成长</span>
+          </div>
+          <div class="letter-item">
+            <span class="letter-word">A = Account</span>
+            <span class="letter-desc">专属人生复利账户，记录每一份成长积累</span>
+          </div>
+        </div>
+        <div class="letter-group">
+          <div class="letter-big">N</div>
+          <div class="letter-item">
+            <span class="letter-word">N = New</span>
+            <span class="letter-desc">迭代蜕变，成为全新的自己</span>
+          </div>
+          <div class="letter-item">
+            <span class="letter-word">N = Now</span>
+            <span class="letter-desc">成长从不等待，改变就在当下</span>
+          </div>
+          <div class="letter-item">
+            <span class="letter-word">N = NeverEnd</span>
+            <span class="letter-desc">成长永不止步，复利持续循环</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ PILLARS ═══════════ -->
+  <section class="pillars" id="pillars">
+    <span class="sec-label">Your Growth Path</span>
+    <h2 class="sec-title">每天一点点，成为更好的自己</h2>
+    <p class="sec-desc">不再追求翻天覆地的改变。我们从三个维度出发，让你用最低的门槛开始，享受时间带来的复利。</p>
+
+    <div class="pillars-grid">
+      <div class="pillar">
+        <div class="pillar-icon">💚</div>
+        <h3 class="pillar-title">GAN 健康</h3>
+        <p class="pillar-sub">身体是第一本金</p>
+        <p class="pillar-text">
+          养成规律的睡眠习惯，自主选择健康的饮食，每天做几个微运动，学会管理情绪。<br><br>
+          我们的目标不是腰围和体脂率，而是让你拥有充沛的精力，去应付生活的一切挑战。
+        </p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">💛</div>
+        <h3 class="pillar-title">GAN 财富</h3>
+        <p class="pillar-sub">睡后收入自由</p>
+        <p class="pillar-text">
+          坚持每周学习新认知，写下你的思考。把自己产品化——写一篇笔记、发一个视频、做一个工具。<br><br>
+          我们的目标不是教你暴富，而是帮你建立长期资产，让钱为你工作。
+        </p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">💗</div>
+        <h3 class="pillar-title">GAN 关系</h3>
+        <p class="pillar-sub">不成为孤岛</p>
+        <p class="pillar-text">
+          每周主动给家人打个电话，记得他们的重要日子。赞美身边的朋友，和同事保持真诚的合作。<br><br>
+          我们的目标不是社交焦虑，而是让你拥有一张真实、温暖、可靠的关系网络。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ HOW IT WORKS ═══════════ -->
+  <section class="how" id="how">
+    <div class="how-inner">
+      <span class="sec-label">Compound Your Life</span>
+      <h2 class="sec-title">让复利替你工作</h2>
+      <p class="sec-desc" style="color:rgba(255,255,255,0.55);">我们不是任务清单。我们是一个游戏化的人生成长系统。每一次微小行动，都在给你的"人生本金"充值，每日 0.4% 的复利会自动结算。</p>
+
+      <div class="how-grid">
+        <div class="how-step">
+          <div class="how-num">1</div>
+          <h3 class="how-title">每日行动</h3>
+          <p class="how-text">从 10 个独立模块中选择你想做的。按时睡觉 +30 分，健康饮食 +25 分，创作发布 +30 分。每一次打卡，本金就涨一点。</p>
+        </div>
+        <div class="how-step">
+          <div class="how-num">2</div>
+          <h3 class="how-title">复利滚动</h3>
+          <p class="how-text">每天 0:00 自动结算。10 个子账户独立计息 0.4%，利息次日滚入本金，实现真正的利滚利。你只需做，剩下的交给时间。</p>
+        </div>
+        <div class="how-step">
+          <div class="how-num">3</div>
+          <h3 class="how-title">持续成长</h3>
+          <p class="how-text">连续达标解锁 6 个成就徽章。每周有免死金牌保护你的连胜。从 500 分开始，看到你的本金一路涨到 5,000、10,000……</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FEATURE GOALS ═══════════ -->
+  <section class="feats" id="features">
+    <span class="sec-label">What You'll Achieve</span>
+    <h2 class="sec-title">每项功能，都指向一个明确的目标</h2>
+    <p class="sec-desc">我们不堆砌功能。每一个模块的设计出发点是：它帮助用户成为什么样的人。</p>
+
+    <div class="feat-grid">
+      <div class="feat">
+        <h3 class="feat-name">睡眠 · 要睡了吗？</h3>
+        <p class="feat-goal">目标：建立规律的生物钟，把按时入睡变成习惯</p>
+        <p class="feat-desc">每晚打开深色打卡页，点击"我要睡了！"，系统根据你的计划时间自动给出反馈。30分钟前轻提醒，5分钟前强提醒。按时入睡就是最高效的睡后收入。</p>
+      </div>
+      <div class="feat">
+        <h3 class="feat-name">饮食 · 你吃进什么，就成为什么</h3>
+        <p class="feat-goal">目标：建立对食物的自主意识，减少无意识进食</p>
+        <p class="feat-desc">只记录你自己主动选择的餐食。配合甜蜜狙击计划，逐一记录击退了奶茶还是炸鸡。健康知识库帮你了解每种食材的好处。</p>
+      </div>
+      <div class="feat">
+        <h3 class="feat-name">锻炼 · 微动复利</h3>
+        <p class="feat-goal">目标：让"动起来"变得容易到无法拒绝</p>
+        <p class="feat-desc">6 项桌面/课间微运动，每项只需 1 分钟。从肩颈环绕到靠墙静蹲，把"运动"从一件大事变成无数个微小的间隙动作。也可以记录 20 分钟以上的中度运动。</p>
+      </div>
+      <div class="feat">
+        <h3 class="feat-name">心理 · 转念练习</h3>
+        <p class="feat-goal">目标：学会旁观情绪，缩短情绪影响时长</p>
+        <p class="feat-desc">三步法：旁观情绪 → 转念思考 → 设定情绪截止时间。内置 3 个场景化工具包，从被批评到焦虑都有具体步骤。完成转念练习即是复利。</p>
+      </div>
+      <div class="feat">
+        <h3 class="feat-name">认知破局 · 学习思考</h3>
+        <p class="feat-goal">目标：每周输入新认知，并形成自己的思考输出</p>
+        <p class="feat-desc">每周推荐核心素材（纳瓦尔宝典、穷查理宝典等），读完写下你的思考。记录你的专长列表，最多 30 条可排序，逐步认清自己的独特价值。</p>
+      </div>
+      <div class="feat">
+        <h3 class="feat-name">创造资产 · 把自己产品化</h3>
+        <p class="feat-goal">目标：持续产出，而不是持续消费</p>
+        <p class="feat-desc">每次发布创作 —— 一篇小红书笔记、一个 B 站视频、一篇读书笔记 —— 都在为你的"数字资产"添砖加瓦。杠杆工具推荐帮你找到适合的创作方式。</p>
+      </div>
+      <div class="feat">
+        <h3 class="feat-name">家庭 · 爱的账户</h3>
+        <p class="feat-goal">目标：不让"忙"成为忽略家人的借口</p>
+        <p class="feat-desc">每周主动打一个电话或视频，不是被动收微信语音条。记住家人的重要日子并主动问候。这些看似微小的事，积累成一个"爱的账户"。</p>
+      </div>
+      <div class="feat">
+        <h3 class="feat-name">朋友与同事 · 链接与诚信</h3>
+        <p class="feat-goal">目标：维护真实的关系纽带，积累专业信誉</p>
+        <p class="feat-desc">每天一句真诚赞美、每周一次深度交流。在职场中保持靠谱，言出必行。这些都是看不见的"社交复利"，日积月累，会给你带来超乎想象的回报。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SYSTEM SUMMARY ═══════════ -->
+  <section class="system" style="background: var(--f5); max-width: none;">
+    <div style="max-width: var(--max-w); margin: 0 auto;">
+      <span class="sec-label">Account System</span>
+      <h2 class="sec-title">10 个独立账户，5500 分初始本金</h2>
+      <p class="sec-desc">你的每一个打卡和行动，都会实时影响对应账户的余额。每个账户独立计息，日利率 0.4%。余额越低利息越少——这让你保持正向行动的动力。余额 ≤ 0 时账户不产生利息，但也不会扣成负数。连续 14 天不打卡，利息暂时冻结，直到你再次行动。</p>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:48px;text-align:center;">
+        <div style="padding:24px 8px;background:var(--w);border-radius:16px;">
+          <div style="font-size:36px;font-weight:900;color:var(--b);">10</div>
+          <div style="font-size:12px;color:var(--d6);margin-top:4px;">独立模块</div>
+        </div>
+        <div style="padding:24px 8px;background:var(--w);border-radius:16px;">
+          <div style="font-size:36px;font-weight:900;color:var(--b);">5500</div>
+          <div style="font-size:12px;color:var(--d6);margin-top:4px;">初始本金</div>
+        </div>
+        <div style="padding:24px 8px;background:var(--w);border-radius:16px;">
+          <div style="font-size:36px;font-weight:900;color:var(--g);">0.4%</div>
+          <div style="font-size:12px;color:var(--d6);margin-top:4px;">日复利率</div>
+        </div>
+        <div style="padding:24px 8px;background:var(--w);border-radius:16px;">
+          <div style="font-size:36px;font-weight:900;color:var(--b);">26</div>
+          <div style="font-size:12px;color:var(--d6);margin-top:4px;">打卡项</div>
+        </div>
+        <div style="padding:24px 8px;background:var(--w);border-radius:16px;">
+          <div style="font-size:36px;font-weight:900;color:var(--b);">6</div>
+          <div style="font-size:12px;color:var(--d6);margin-top:4px;">成就徽章</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ CTA ═══════════ -->
+  <section class="cta">
+    <div class="cta-g">G</div>
+    <h2 class="cta-title">不等待，不拖延，不内耗。<br>现在就开干。</h2>
+    <p class="cta-sub">微信小程序 ·「开干吧少女！」· GAN · Gain A New You</p>
+    <a href="#hero" class="cta-btn">开干！GAN就完了</a>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer>
+    <p class="footer-text">
+      GAN · 开干吧少女！ · 微信小程序<br>
+      Gain A New You · 游戏化人生成长系统<br>
+      经营健康、财富与爱，时间会给你复利。<br><br>
+      Created by <strong>Annie Bear</strong> &amp; <strong>Skylar Mitchell</strong><br><br>
+      &copy; 2026 开干吧少女！All rights reserved.
+    </p>
+  </footer>
+
+</body>
+</html>

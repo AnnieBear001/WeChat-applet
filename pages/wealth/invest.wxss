@@ -1,0 +1,62 @@
+.balance-card { display: flex; flex-direction: column; align-items: center; padding: 40rpx 28rpx 32rpx; }
+.bal-label { font-size: 26rpx; color: var(--c9); margin-bottom: 10rpx; }
+.bal-amount { font-size: 72rpx; font-weight: 700; color: var(--c0); line-height: 1; }
+.bal-detail { display: flex; flex-direction: row; justify-content: space-around; width: 100%; }
+.bal-item { display: flex; flex-direction: column; align-items: center; }
+.bal-item-label { font-size: 24rpx; color: var(--c9); margin-bottom: 4rpx; }
+.bal-item-val { font-size: 28rpx; font-weight: 600; color: var(--c0); }
+
+/* ═══════════ 目标卡片 ═══════════ */
+.goal-card { padding: 24rpx 20rpx; margin-bottom: 16rpx; background: var(--cFF); border: 1rpx solid var(--cF5); border-radius: 20rpx; }
+.goal-card:last-child { margin-bottom: 0; }
+.goal-done { opacity: 0.55; }
+.goal-header { display: flex; flex-direction: row; align-items: center; justify-content: space-between; }
+.goal-title-row { display: flex; flex-direction: row; align-items: center; }
+.goal-icon { font-size: 36rpx; margin-right: 10rpx; }
+.goal-name { font-size: 28rpx; font-weight: 600; color: var(--c3); }
+.goal-done-tag { padding: 4rpx 14rpx; margin-left: 10rpx; background: #D4AF37; color: #FFF; font-size: 20rpx; border-radius: 10rpx; }
+.goal-delete { width: 40rpx; height: 40rpx; display: flex; align-items: center; justify-content: center; font-size: 22rpx; color: var(--c9); border-radius: 50%; }
+.goal-delete:active { background: #E8B0B0; color: #FFF; }
+.goal-bar-wrap { width: 100%; height: 14rpx; background: var(--cF5); border-radius: 7rpx; overflow: hidden; }
+.goal-bar-fill { height: 100%; background: #000; border-radius: 7rpx; transition: width 0.4s; }
+.bar-gold { background: #D4AF37; }
+.goal-amount { font-size: 24rpx; color: var(--c6); }
+.goal-percent { font-size: 26rpx; font-weight: 700; color: var(--c0); }
+.goal-records { }
+.goal-done-btn { padding: 10rpx 24rpx; background: #F8F0D0; color: #D4AF37; font-size: 24rpx; font-weight: 600; border-radius: 24rpx; }
+
+/* ═══════════ 新建表单 ═══════════ */
+.create-form { padding: 24rpx; background: #F8F8F8; border-radius: 20rpx; }
+.form-title { font-size: 28rpx; font-weight: 600; color: var(--c3); }
+.tpl-tag { padding: 10rpx 18rpx; margin-right: 10rpx; margin-bottom: 8rpx; background: var(--cFF); border-radius: 12rpx; font-size: 24rpx; color: var(--c3); border: 1rpx solid var(--cF5); }
+.tpl-tag:active { background: #000; color: #FFF; border-color: var(--c0); }
+.icon-picker { width: 72rpx; height: 72rpx; background: var(--cF5); border-radius: 16rpx; display: flex; align-items: center; justify-content: center; }
+.icon-picker-val { font-size: 36rpx; }
+.form-input { display: block; padding: 26rpx 24rpx; background: var(--cFF); border-radius: 16rpx; font-size: 28rpx; color: var(--c3); min-height: 88rpx; }
+
+/* ═══════════ 存入弹窗 ═══════════ */
+.dep-modal { display: flex; flex-direction: column; align-items: center; }
+.dep-title { font-size: 30rpx; font-weight: 700; color: var(--c0); }
+.dep-label { font-size: 24rpx; color: var(--c9); display: block; width: 100%; text-align: left; }
+.dep-input { width: 100%; padding: 28rpx 24rpx; background: var(--cF5); border-radius: 16rpx; font-size: 32rpx; font-weight: 700; color: var(--c0); text-align: center; min-height: 88rpx; }
+
+/* ═══════════ 月历+收益 ═══════════ */
+.cal-hd { flex: 1; text-align: center; font-size: 22rpx; color: var(--c9); padding: 8rpx 0; }
+.cal-cl { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 8rpx 0; min-height: 56rpx; justify-content: center; }
+.cal-td { background: #000; border-radius: 8rpx; } .cal-td .cal-nm { color: #FFF; }
+.cal-dn { background: rgba(212,175,55,0.08); border-radius: 8rpx; }
+.cal-ms { opacity: 0.4; } .cal-nm { font-size: 22rpx; font-weight: 600; color: var(--c3); } .cal-ic { font-size: 20rpx; margin-top: 2rpx; }
+.ld-list { display: flex; flex-direction: column; }
+.ld-item { display: flex; flex-direction: row; align-items: center; justify-content: space-between; padding: 14rpx 0; border-bottom: 1rpx solid var(--cF5); }
+.ld-item:last-child { border-bottom: 0; }
+.ld-lf { display: flex; flex-direction: column; } .ld-dt { font-size: 24rpx; color: var(--c3); } .ld-sc { font-size: 22rpx; margin-top: 2rpx; }
+.ld-rg { display: flex; flex-direction: column; align-items: flex-end; } .ld-in { font-size: 22rpx; } .ld-bl { margin-top: 2rpx; }
+.dd-modal { display: flex; flex-direction: column; align-items: center; }
+.dd-date { font-size: 28rpx; font-weight: 600; color: var(--c3); text-align: center; padding: 8rpx 24rpx; background: var(--cF5); border-radius: 16rpx; }
+.dd-row { display: flex; flex-direction: row; align-items: center; justify-content: space-between; width: 100%; }
+.dd-lb { font-size: 26rpx; color: var(--c9); } .dd-vl { font-size: 28rpx; font-weight: 600; color: var(--c3); }
+.sd-dn { color: #E8B0B0; }
+
+.mt-xs { margin-top: 8rpx; } .mt-sm { margin-top: 16rpx; } .mt-md { margin-top: 24rpx; } .mt-lg { margin-top: 32rpx; } .mb-sm { margin-bottom: 16rpx; } .mr-sm { margin-right: 16rpx; } .ml-sm { margin-left: 16rpx; }
+.text-gold { color: #D4AF37; }
+.flex-wrap { flex-wrap: wrap; }

@@ -1,0 +1,7 @@
+{"_id":"frame_gold","name":"金色皇冠头像框","icon":"👑","cost":3000,"category":"frame","stock":-1,"order":1,"isActive":true}
+{"_id":"frame_white","name":"纯白极简头像框","icon":"○","cost":1500,"category":"frame","stock":-1,"order":2,"isActive":true}
+{"_id":"frame_candy","name":"糖果色头像框","icon":"🍬","cost":2000,"category":"frame","stock":-1,"order":3,"isActive":true}
+{"_id":"skin_star","name":"星空背景皮肤","icon":"🌌","cost":5000,"category":"skin","stock":-1,"order":4,"isActive":true}
+{"_id":"skin_journal","name":"手账背景皮肤","icon":"📖","cost":4000,"category":"skin","stock":-1,"order":5,"isActive":true}
+{"_id":"skin_gradient","name":"渐变极简皮肤","icon":"🌈","cost":3500,"category":"skin","stock":-1,"order":6,"isActive":true}
+{"_id":"unlock_data","name":"高级数据分析","icon":"📊","cost":6000,"category":"unlock","stock":-1,"order":7,"isActive":true}

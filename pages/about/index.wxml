@@ -1,0 +1,36 @@
+<view class="page-container content-padded {{appSkinClass}}">
+  <view class="mt-lg"></view>
+
+  <!-- G图标 -->
+  <view class="about-g"><text class="about-g-letter">G</text></view>
+  <text class="about-brand">GAN</text>
+  <text class="about-cn">开干吧少女！</text>
+  <text class="about-vision">Gain A New You</text>
+
+  <!-- 品牌理念 -->
+  <view class="card mt-lg">
+    <text class="title-md">品牌理念</text>
+    <view class="about-statement mt-md">
+      <text class="about-statement-line">开干吧少女，英文名 GAN。</text>
+      <text class="about-statement-line">GAN 取自"干"的拼音，也寓意 Gain A New You —— 获得一个全新的自己。</text>
+      <text class="about-statement-line mt-sm">我们相信：</text>
+      <text class="about-statement-line">健康是复利的第一载体，财富是自由的底气，爱是不成为孤岛的答案。</text>
+      <text class="about-statement-line mt-sm">不等待、不拖延、不内耗。</text>
+      <text class="about-statement-line">开干，时间会给你回报。</text>
+      <text class="about-statement-line mt-sm text-gold about-statement-end">GAN 是行动，GAN 是获得，GAN 是一个更好的你，正在发生。</text>
+    </view>
+  </view>
+
+  <!-- GAN 释义 -->
+  <view wx:for="{{letters}}" wx:key="l" class="card mt-md">
+    <view class="about-letter">{{item.l}}</view>
+    <view wx:for="{{item.items}}" wx:key="w" class="about-row">
+      <text class="about-word">{{item.l}} = {{item.w}}</text>
+      <text class="about-desc">{{item.d}}</text>
+    </view>
+  </view>
+
+  <text class="caption mt-lg" style="display:block;text-align:center;">v1.0.0 · 经营健康、财富与爱，时间会给你复利。</text>
+  <text class="caption" style="display:block;text-align:center;">Annie Bear & Skylar Mitchell</text>
+  <view style="height:48rpx"></view>
+</view>

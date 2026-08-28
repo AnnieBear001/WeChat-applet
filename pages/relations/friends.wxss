@@ -1,0 +1,33 @@
+.balance-card { display: flex; flex-direction: column; align-items: center; padding: 40rpx 28rpx 32rpx; }
+.bal-label { font-size: 26rpx; color: var(--c9); margin-bottom: 10rpx; }
+.bal-amount { font-size: 72rpx; font-weight: 700; color: var(--c0); line-height: 1; }
+.bal-detail { display: flex; flex-direction: row; justify-content: space-around; width: 100%; }
+.bal-item { display: flex; flex-direction: column; align-items: center; }
+.bal-item-label { font-size: 24rpx; color: var(--c9); margin-bottom: 4rpx; }
+.bal-item-val { font-size: 28rpx; font-weight: 600; color: var(--c0); }
+.mt-xs { margin-top: 8rpx; } .mt-sm { margin-top: 16rpx; } .mt-md { margin-top: 24rpx; } .mb-sm { margin-bottom: 16rpx; }
+
+
+.cal-hd { flex: 1; text-align: center; font-size: 22rpx; color: var(--c9); padding: 8rpx 0; }
+.cal-cl { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 8rpx 0; min-height: 56rpx; justify-content: center; }
+.cal-td { background: #000; border-radius: 8rpx; }
+.cal-td .cal-nm { color: #FFF; }
+.cal-dn { background: rgba(212,175,55,0.08); border-radius: 8rpx; }
+.cal-ms { opacity: 0.4; }
+.cal-nm { font-size: 22rpx; font-weight: 600; color: var(--c3); }
+.cal-ic { font-size: 20rpx; margin-top: 2rpx; }
+.ld-list { display: flex; flex-direction: column; }
+.ld-item { display: flex; flex-direction: row; align-items: center; justify-content: space-between; padding: 14rpx 0; border-bottom: 1rpx solid var(--cF5); }
+.ld-item:last-child { border-bottom: 0; }
+.ld-lf { display: flex; flex-direction: column; }
+.ld-dt { font-size: 24rpx; color: var(--c3); }
+.ld-sc { font-size: 22rpx; margin-top: 2rpx; }
+.ld-rg { display: flex; flex-direction: column; align-items: flex-end; }
+.ld-in { font-size: 22rpx; }
+.ld-bl { margin-top: 2rpx; }
+.dd-modal { display: flex; flex-direction: column; align-items: center; }
+.dd-date { font-size: 28rpx; font-weight: 600; color: var(--c3); text-align: center; padding: 8rpx 24rpx; background: var(--cF5); border-radius: 16rpx; }
+.dd-row { display: flex; flex-direction: row; align-items: center; justify-content: space-between; width: 100%; }
+.dd-lb { font-size: 26rpx; color: var(--c9); }
+.dd-vl { font-size: 28rpx; font-weight: 600; color: var(--c3); }
+.sd-dn { color: #E8B0B0; }

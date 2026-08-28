@@ -1,0 +1,9 @@
+{
+  "name": "settleInterest",
+  "version": "1.0.0",
+  "description": "每日复利结算 — 定时触发器，凌晨 00:05 执行",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

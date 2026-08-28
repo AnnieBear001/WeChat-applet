@@ -1,0 +1,93 @@
+<!-- 创造资产 — 把自己产品化 -->
+<view class="page-container content-padded {{appSkinClass}}">
+
+  <view class="balance-card card mt-md">
+    <text class="bal-label">创造资产账户</text><text class="bal-amount">{{balance}}</text>
+    <view class="bal-detail mt-sm">
+      <view class="bal-item"><text class="bal-item-label">今日利息</text><text class="bal-item-val text-gold">+{{yesterdayInterest}}</text></view>
+      <view class="bal-item"><text class="bal-item-label">累计收益</text><text class="bal-item-val">{{totalEarned >= 0 ? '+' : ''}}{{totalEarned}}</text></view>
+    </view>
+  </view>
+
+  <!-- 创作统计 + 打卡 -->
+  <view class="card mt-md">
+    <view class="flex-between mb-sm"><text class="title-md">创作打卡</text><text class="caption">累计 {{creationCount}} 次</text></view>
+    <view class="flex-between mt-sm mb-sm"><text class="body-sm">本周目标：{{weeklyGoal}} 次</text><text wx:if="{{weekGoalDone}}" class="body-sm text-gold">已完成 ✓</text></view>
+
+    <view wx:if="{{!showForm}}" class="btn btn-black" bindtap="openForm" style="width:100%;">发布创作 +{{30}}</view>
+
+    <view wx:else class="create-form">
+      <text class="form-label mt-md">一句话总结</text>
+      <textarea class="form-input form-textarea" value="{{creationTitle}}" placeholder="例如：今天发布了一条关于高效笔记的短视频" maxlength="100" bindinput="onTitleInput" auto-height />
+
+      <text class="form-label mt-md">发布平台</text>
+      <view class="form-input form-picker" bindtap="onPickPlatform">
+        <text wx:if="{{creationPlatform}}">{{creationPlatform}}</text>
+        <text wx:else class="placeholder">选择发布平台 ▸</text>
+      </view>
+
+      <text class="form-hint mt-sm">配图/文字记录即可，无需上传文件</text>
+      <view class="flex-row mt-md">
+        <view class="btn btn-outline flex-1 mr-sm" bindtap="closeForm">取消</view>
+        <view class="btn btn-black flex-1" bindtap="submitCreation">发布 +{{30}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 杠杆工具 -->
+  <view class="card mt-md">
+    <text class="title-md mb-sm">杠杆工具推荐</text>
+    <view wx:for="{{tools}}" wx:key="name" class="flex-between" style="padding:12rpx 0;border-bottom:1rpx solid #F5F5F5;">
+      <text class="body text-bold">{{item.name}}</text><text class="caption">{{item.desc}}</text>
+    </view>
+  </view>
+
+  <!-- 月历 + 收益明细 + 弹窗 -->
+  <view class="card mt-md">
+    <view class="flex-between" bindtap="toggleCalendar">
+      <text class="title-md">{{expandCalendar ? monthLabel : '月历视图'}}</text>
+      <text class="caption">{{expandCalendar ? '收起 ▲' : '展开 ▼'}}</text>
+    </view>
+    <view class="collapse {{expandCalendar ? 'collapse-open' : ''}}">
+      <view class="flex-row" style="margin-top:16rpx;">
+        <text class="cal-hd">日</text><text class="cal-hd">一</text><text class="cal-hd">二</text>
+        <text class="cal-hd">三</text><text class="cal-hd">四</text><text class="cal-hd">五</text><text class="cal-hd">六</text>
+      </view>
+      <view class="flex-row" wx:for="{{monthWeeks}}" wx:key="index" wx:for-item="row">
+        <view class="cal-cl {{cell && cell.isToday ? 'cal-td' : ''}} {{cell && cell.status === 'done' ? 'cal-dn' : ''}} {{cell && cell.status === 'missed' && !cell.isPlaceholder ? 'cal-ms' : ''}}"
+          wx:for="{{row}}" wx:key="date" wx:for-item="cell" data-cell="{{cell}}" bindtap="onCalendarTap">
+          <text wx:if="{{cell && cell.dateNum}}" class="cal-nm">{{cell.dateNum}}</text>
+          <text wx:if="{{cell && cell.statusIcon}}" class="cal-ic">{{cell.statusIcon}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card mt-md">
+    <view class="flex-between" bindtap="toggleLedger">
+      <text class="title-md">收益明细</text>
+      <text class="caption">{{showLedger ? '收起 ▲' : '展开 ▼'}}</text>
+    </view>
+    <view class="collapse {{showLedger ? 'collapse-open' : ''}}">
+      <view wx:if="{{!ledger || ledger.length === 0}}" class="empty-state mt-sm"><text class="empty-state-text">还没有记录</text></view>
+      <view wx:else class="ld-list mt-sm">
+        <view class="ld-item" wx:for="{{ledger}}" wx:key="date">
+          <view class="ld-lf"><text class="ld-dt">{{item.date}}</text><text class="ld-sc {{item.score >= 0 ? 'text-gold' : ''}}">{{item.score >= 0 ? '+' : ''}}{{item.score}}分</text></view>
+          <view class="ld-rg"><text class="ld-in text-gold">利息 +{{item.interest}}</text><text class="ld-bl caption">{{item.balance}}</text></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="modal-mask {{showDayDetail ? 'modal-show' : ''}}" bindtap="closeDayDetail"></view>
+  <view class="modal-popup {{showDayDetail ? 'modal-show' : ''}}">
+    <view class="modal-body dd-modal">
+      <text class="dd-date">{{dayDetail.dateLabel}}</text>
+      <view class="dd-row mt-md"><text class="dd-lb">得分</text><text class="dd-vl {{dayDetail.score >= 0 ? '' : 'sd-dn'}}">{{dayDetail.hasCheckin ? (dayDetail.score >= 0 ? '+' : '') + dayDetail.score + '分' : '未打卡'}}</text></view>
+      <view class="dd-row mt-sm"><text class="dd-lb">当日利息</text><text class="dd-vl text-gold">{{dayDetail.interest > 0 ? '+' + dayDetail.interest : '0'}}</text></view>
+      <view class="dd-row mt-sm"><text class="dd-lb">本金变化</text><text class="dd-vl">{{dayDetail.balanceBefore}} → {{dayDetail.balanceAfter}}</text></view>
+      <view class="btn btn-black mt-lg" bindtap="closeDayDetail" style="width:100%">知道啦</view>
+    </view>
+  </view>
+
+</view>

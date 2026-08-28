@@ -1,0 +1,9 @@
+<!-- GAN关系 — 不成为孤岛 -->
+<view class="page-container {{appSkinClass}}"><view class="page-header"><text class="page-header-title">GAN关系</text><text class="page-header-subtitle">不成为孤岛</text></view>
+<view class="content-padded"><view class="mod-grid">
+<view class="mod-card" wx:for="{{cards}}" wx:key="key" data-key="{{item.key}}" bindtap="goPage">
+<text class="mod-icon">{{item.icon}}</text><text class="mod-name">{{item.name}}</text>
+<text class="mod-balance">{{item.principal}} 分</text><text class="mod-interest text-gold">今日 +{{item.interest}}</text></view></view>
+<view class="dim-total card mt-md"><view class="flex-between"><text class="body">关系维度总计</text><text class="title-md">{{totalPrincipal}} 分</text></view>
+<view class="flex-between mt-sm"><text class="body-sm">今日总利息</text><text class="text-gold text-bold body">+{{totalInterest}}</text></view></view>
+<view style="height:48rpx"></view></view></view>

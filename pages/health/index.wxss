@@ -1,0 +1,24 @@
+/**
+ * GAN健康 — 导航页
+ */
+
+/* 2×2 网格 */
+.mod-grid { display: flex; flex-direction: row; flex-wrap: wrap; }
+.mod-card {
+  width: 336rpx; display: flex; flex-direction: column; align-items: center;
+  padding: 40rpx 20rpx 32rpx; margin-right: 16rpx; margin-bottom: 16rpx;
+  background: var(--cFF); border-radius: 24rpx;
+  box-shadow: 0 1rpx 12rpx rgba(0,0,0,0.04); border: 1rpx solid var(--cF5);
+}
+.mod-card:nth-child(2n) { margin-right: 0; }
+.mod-icon { font-size: 52rpx; margin-bottom: 12rpx; }
+.mod-name { font-size: 28rpx; font-weight: 600; color: var(--c0); margin-bottom: 10rpx; }
+.mod-balance { font-size: 36rpx; font-weight: 700; color: var(--c0); line-height: 1.1; margin-bottom: 6rpx; }
+.mod-interest { font-size: 24rpx; font-weight: 600; }
+
+/* 维度总计 */
+.dim-total { padding: 24rpx 28rpx; }
+
+/* 间距 */
+.mt-sm { margin-top: 16rpx; } .mt-md { margin-top: 24rpx; }
+.text-bold { font-weight: 600; }

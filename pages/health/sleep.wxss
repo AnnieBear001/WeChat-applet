@@ -1,0 +1,67 @@
+/**
+ * 睡眠模块 — 余额宝卡片 + 打卡 + 月历 + 收益明细
+ */
+
+/* ═══════════ 余额宝卡片 ═══════════ */
+.balance-card { display: flex; flex-direction: column; align-items: center; padding: 40rpx 28rpx 32rpx; }
+.bal-label { font-size: 26rpx; color: #999999; margin-bottom: 10rpx; }
+.bal-amount { font-size: 72rpx; font-weight: 700; color: var(--c0); line-height: 1; }
+.bal-detail { display: flex; flex-direction: row; justify-content: space-around; width: 100%; }
+.bal-item { display: flex; flex-direction: column; align-items: center; }
+.bal-item-label { font-size: 24rpx; color: #999999; margin-bottom: 4rpx; }
+.bal-item-val { font-size: 28rpx; font-weight: 600; color: var(--c0); }
+
+/* ═══════════ 打卡 ═══════════ */
+.checkin-btns { display: flex; flex-direction: row; }
+
+/* ═══════════ 月历 ═══════════ */
+.cal-row { display: flex; flex-direction: row; }
+.cal-head { margin-bottom: 4rpx; }
+.cal-head-cell { flex: 1; text-align: center; font-size: 22rpx; color: #999999; padding: 8rpx 0; }
+.cal-cell {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  padding: 8rpx 0; min-height: 56rpx; justify-content: center;
+}
+.cal-today { background: #000000; border-radius: 8rpx; }
+.cal-today .cal-num { color: #FFFFFF; }
+.cal-done { background: rgba(212,175,55,0.08); border-radius: 8rpx; }
+.cal-miss { opacity: 0.4; }
+.cal-num { font-size: 22rpx; font-weight: 600; color: var(--c3); }
+.cal-icon { font-size: 20rpx; margin-top: 2rpx; }
+.cal-score { font-size: 18rpx; margin-top: 2rpx; color: #D4AF37; }
+
+/* ═══════════ 收益明细 ═══════════ */
+.ledger-list { display: flex; flex-direction: column; }
+.ledger-item {
+  display: flex; flex-direction: row; align-items: center; justify-content: space-between;
+  padding: 14rpx 0; border-bottom: 1rpx solid var(--cF5);
+}
+.ledger-item:last-child { border-bottom: 0; }
+.ledger-left { display: flex; flex-direction: column; }
+.ledger-date { font-size: 24rpx; color: var(--c3); }
+.ledger-detail { font-size: 22rpx; margin-top: 2rpx; }
+.ledger-right { display: flex; flex-direction: column; align-items: flex-end; }
+.ledger-interest { font-size: 22rpx; }
+.ledger-no-checkin { font-size: 22rpx; color: var(--c9); }
+.ledger-balance { margin-top: 2rpx; }
+
+/* ═══════════ 打卡弹窗 ═══════════ */
+.check-modal { display: flex; flex-direction: column; align-items: center; }
+.check-modal-icon { font-size: 64rpx; margin-bottom: 12rpx; }
+.check-modal-title { font-size: 32rpx; font-weight: 600; color: var(--c0); text-align: center; }
+.check-modal-desc { font-size: 26rpx; color: var(--c6); text-align: center; margin-top: 10rpx; line-height: 1.7; white-space: pre-line; }
+.check-modal-change { text-align: center; }
+
+/* ═══════════ 日详情弹窗 ═══════════ */
+.day-detail-modal { display: flex; flex-direction: column; align-items: center; }
+.day-detail-date { font-size: 28rpx; font-weight: 600; color: var(--c3); text-align: center; padding: 8rpx 24rpx; background: var(--cF5); border-radius: 16rpx; }
+.day-detail-row { display: flex; flex-direction: row; align-items: center; justify-content: space-between; width: 100%; }
+.day-detail-label { font-size: 26rpx; color: var(--c9); }
+.day-detail-val { font-size: 28rpx; font-weight: 600; color: var(--c3); }
+.score-down { color: #E8B0B0; }
+
+/* 原子 */
+.mt-xs { margin-top: 8rpx; } .mt-sm { margin-top: 16rpx; } .mt-md { margin-top: 24rpx; } .mt-lg { margin-top: 32rpx; }
+.ml-sm { margin-left: 16rpx; } .mr-sm { margin-right: 16rpx; }
+.flex-1 { flex: 1; }
+.text-bold { font-weight: 600; }

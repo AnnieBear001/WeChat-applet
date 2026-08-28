@@ -1,0 +1,24 @@
+.stats-grid { display: flex; flex-direction: row; flex-wrap: wrap; }
+.stat-card {
+  width: 336rpx; display: flex; flex-direction: column; align-items: center;
+  padding: 36rpx 16rpx; margin-right: 16rpx; margin-bottom: 16rpx;
+  background: var(--cFF); border-radius: 24rpx; box-shadow: 0 1rpx 12rpx rgba(0,0,0,0.04);
+}
+.stat-card:nth-child(2n) { margin-right: 0; }
+.stat-num { font-size: 56rpx; font-weight: 900; color: var(--c0); line-height: 1.1; }
+.stat-label { font-size: 24rpx; color: var(--c9); margin-top: 10rpx; }
+
+/* 达标日历 */
+.cal-legend { display: flex; flex-direction: row; gap: 24rpx; }
+.cal-leg-done { font-size: 22rpx; color: var(--c0); }
+.cal-leg-nope { font-size: 22rpx; color: var(--c9); }
+.cal-grid { display: flex; flex-direction: row; flex-wrap: wrap; }
+.cal-day {
+  width: 84rpx; height: 84rpx; display: flex; align-items: center; justify-content: center;
+  font-size: 28rpx; font-weight: 600; color: var(--c9); border-radius: 12rpx; margin: 4rpx;
+}
+.cal-done { background: #000; color: #FFF; }
+.cal-today { box-shadow: 0 0 0 3rpx #D4AF37; }
+.cal-future { opacity: 0.3; }
+
+.mt-xs { margin-top: 8rpx; } .mt-sm { margin-top: 16rpx; } .mt-md { margin-top: 24rpx; } .mb-sm { margin-bottom: 16rpx; }

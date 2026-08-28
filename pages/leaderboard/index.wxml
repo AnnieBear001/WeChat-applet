@@ -1,0 +1,43 @@
+<!-- 我的成长数据看板 -->
+<view class="page-container content-padded {{appSkinClass}}">
+  <view class="page-header"><text class="page-header-title">我的成长数据</text><text class="page-header-subtitle">每一次打卡，都在积累复利</text></view>
+
+  <!-- 核心数据 -->
+  <view class="stats-grid mt-md">
+    <view class="stat-card">
+      <text class="stat-num">{{streakDays}}</text>
+      <text class="stat-label">当前连胜（天）</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-num">{{longestStreak}}</text>
+      <text class="stat-label">最长连胜（天）</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-num">{{weeklyGoalCount}}/7</text>
+      <text class="stat-label">本周达标</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-num">{{totalCheckins}}</text>
+      <text class="stat-label">累计打卡（次）</text>
+    </view>
+  </view>
+
+  <!-- 本月达标日历 -->
+  <view class="card mt-md">
+    <text class="title-md mb-sm">{{monthLabel}} 达标日历</text>
+    <view class="cal-legend"><text class="cal-leg-done">■ 达标日</text><text class="cal-leg-nope">□ 未达标</text></view>
+    <view class="cal-grid mt-sm">
+      <view class="cal-day {{item.isGoalDay ? 'cal-done' : ''}} {{item.isToday ? 'cal-today' : ''}} {{!item.isPast ? 'cal-future' : ''}}"
+        wx:for="{{monthDays}}" wx:key="day">
+        <text class="cal-d">{{item.day}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 隐私说明 -->
+  <view class="card-light mt-md" style="text-align:center;">
+    <text class="body-sm">你的数据仅自己可见</text>
+  </view>
+
+  <view style="height:48rpx"></view>
+</view>

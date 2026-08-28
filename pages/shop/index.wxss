@@ -1,0 +1,65 @@
+/* GAN商城 — 云开发版 */
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 200rpx;
+}
+.loading-icon { font-size: 64rpx; margin-bottom: 20rpx; }
+.loading-text { font-size: 28rpx; color: var(--c9); }
+
+/* 商品网格 */
+.shop-grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+.shop-item {
+  width: 336rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48rpx 16rpx 36rpx;
+  margin-right: 16rpx;
+  margin-bottom: 16rpx;
+  text-align: center;
+  position: relative;
+  transition: opacity 0.2s;
+}
+.shop-item:nth-child(2n) { margin-right: 0; }
+
+/* 已拥有状态 */
+.shop-item.owned {
+  opacity: 0.5;
+}
+.owned-tag {
+  position: absolute;
+  top: 12rpx;
+  right: 12rpx;
+  font-size: 20rpx;
+  color: #fff;
+  background: #D4AF37;
+  border-radius: 8rpx;
+  padding: 4rpx 12rpx;
+}
+
+.shop-icon { font-size: 56rpx; margin-bottom: 14rpx; }
+.shop-name { font-size: 28rpx; font-weight: 600; color: var(--c0); margin-bottom: 10rpx; }
+.shop-cost { font-size: 28rpx; font-weight: 700; color: var(--c0); }
+
+/* 弹窗 */
+.shop-pop { display: flex; flex-direction: column; align-items: center; }
+.shop-pop-icon { font-size: 64rpx; margin-bottom: 12rpx; }
+.shop-pop-title { font-size: 30rpx; font-weight: 700; color: var(--c0); }
+.shop-pop-name { font-size: 26rpx; color: var(--c3); margin-top: 6rpx; }
+.shop-pop-cost { font-size: 28rpx; color: #D4AF37; font-weight: 600; margin-top: 14rpx; }
+.shop-pop-hint { font-size: 22rpx; color: var(--c9); margin-top: 4rpx; }
+.shop-pop-desc { font-size: 24rpx; color: var(--c6); text-align: center; margin-top: 14rpx; line-height: 1.6; white-space: pre-line; }
+
+.mt-xs { margin-top: 8rpx; }
+.mt-sm { margin-top: 16rpx; }
+.mt-lg { margin-top: 32rpx; }
+.mr-sm { margin-right: 16rpx; }

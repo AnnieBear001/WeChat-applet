@@ -1,0 +1,9 @@
+{
+  "name": "resetUser",
+  "version": "1.0.0",
+  "description": "重置用户全部数据 — 云函数写权限，不受 _openid 限制",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

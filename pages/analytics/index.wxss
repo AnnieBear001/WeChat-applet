@@ -1,0 +1,51 @@
+.chart-scroll { white-space: nowrap; overflow-x: auto; }
+.line-chart { display: flex; flex-direction: row; align-items: flex-end; height: 220rpx; gap: 2rpx; padding: 8rpx 0; }
+.line-bar { flex: 1; min-width: 4rpx; background: #000; border-radius: 2rpx 2rpx 0 0; }
+.line-bar.neg { background: #E8B0B0; }
+.line-labels { display: flex; flex-direction: row; }
+.line-label { flex: 1; min-width: 4rpx; font-size: 16rpx; color: var(--c9); text-align: center; }
+
+.bar-chart { display: flex; flex-direction: column; }
+.bar-row { display: flex; flex-direction: row; align-items: center; padding: 10rpx 0; }
+.bar-icon { font-size: 24rpx; margin-right: 8rpx; width: 36rpx; text-align: center; }
+.bar-name { font-size: 24rpx; color: var(--c3); width: 110rpx; }
+.bar-track { flex: 1; height: 16rpx; background: var(--cF5); border-radius: 8rpx; overflow: hidden; margin: 0 8rpx; }
+.bar-fill { height: 100%; background: #000; border-radius: 8rpx; }
+.bar-val { font-size: 24rpx; font-weight: 600; color: var(--c3); width: 80rpx; text-align: right; }
+
+/* 核心指标卡 */
+.kpi-grid { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
+.kpi-card { width: 48.5%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; padding: 28rpx 16rpx; margin-bottom: 16rpx; background: var(--cFF); border-radius: 24rpx; box-shadow: 0 1rpx 12rpx rgba(0,0,0,0.04); }
+.kpi-val { font-size: 48rpx; font-weight: 700; color: var(--c0); line-height: 1.1; }
+.kpi-label { font-size: 22rpx; color: var(--c9); margin-top: 8rpx; }
+
+/* 分段切换 */
+.seg { display: flex; flex-direction: row; background: var(--cF5); border-radius: 999rpx; padding: 4rpx; }
+.seg-item { padding: 8rpx 24rpx; font-size: 22rpx; color: var(--c9); border-radius: 999rpx; line-height: 1.4; }
+.seg-on { background: #000; color: #FFF; font-weight: 600; }
+.skin-star .seg-on { background: #FFFFFF; color: #2E3478; }
+
+/* 热力图 */
+.heat-grid { display: flex; flex-direction: column; }
+.heat-row { display: flex; flex-direction: row; align-items: center; }
+.heat-blank { width: 48rpx; }
+.heat-hd { width: 64rpx; text-align: center; font-size: 20rpx; color: var(--c9); padding: 4rpx 0; }
+.heat-name { width: 48rpx; font-size: 24rpx; text-align: center; padding: 8rpx 0; }
+.heat-cell { width: 64rpx; height: 56rpx; display: flex; align-items: center; justify-content: center; border-radius: 6rpx; margin: 2rpx; }
+.heat-val { font-size: 20rpx; font-weight: 600; }
+.heat-cell.h3 { background: #000; }
+.heat-cell.h2 { background: #D4AF37; }
+.heat-cell.h1 { background: #F5F5F5; }
+.heat-cell.h0 { background: transparent; }
+.heat-cell.h3 .heat-val { color: #FFF; }
+.heat-cell.h2 .heat-val { color: #FFF; }
+.heat-cell.h1 .heat-val { color: #999; }
+.heat-cell.h0 .heat-val { color: transparent; }
+
+/* 深色皮肤适配 */
+.skin-star .kpi-card { border: 1rpx solid rgba(255,255,255,0.14); }
+.skin-star .heat-cell.h3 { background: #FFFFFF; }
+.skin-star .heat-cell.h3 .heat-val { color: #2E3478; }
+
+.mt-xs { margin-top: 8rpx; } .mt-sm { margin-top: 16rpx; } .mt-md { margin-top: 24rpx; } .mt-lg { margin-top: 32rpx; } .mb-sm { margin-bottom: 16rpx; }
+.text-gold { color: #D4AF37; }

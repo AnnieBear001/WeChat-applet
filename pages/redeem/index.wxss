@@ -1,0 +1,9 @@
+.redeem-item { display: flex; flex-direction: row; align-items: center; padding: 20rpx 0; border-bottom: 1rpx solid var(--cF5); }
+.redeem-item:last-child { border-bottom: 0; }
+.redeem-icon { font-size: 40rpx; margin-right: 16rpx; }
+.redeem-info { flex: 1; display: flex; flex-direction: column; }
+.redeem-name { font-size: 28rpx; font-weight: 600; color: var(--c3); }
+.redeem-date { margin-top: 4rpx; }
+.redeem-cost { font-size: 26rpx; font-weight: 700; color: #D4AF37; margin-right: 12rpx; }
+.redeem-badge { flex-shrink: 0; }
+.mt-lg { margin-top: 32rpx; } .mt-md { margin-top: 24rpx; }

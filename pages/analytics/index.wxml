@@ -1,0 +1,89 @@
+<view class="page-container content-padded {{appSkinClass}}">
+  <view class="page-header"><text class="page-header-title">数据分析</text><text class="page-header-subtitle">{{unlocked ? '完整数据统计视图' : '还未解锁'}}</text></view>
+
+  <!-- 未解锁 -->
+  <view wx:if="{{!unlocked}}" class="empty-state mt-lg">
+    <text class="empty-state-icon">🔒</text>
+    <text class="empty-state-text">需要兑换「高级数据分析」解锁此功能\n前往商城用 6000 积分兑换</text>
+  </view>
+
+  <!-- 已解锁 -->
+  <view wx:if="{{unlocked}}">
+    <!-- 核心指标卡 -->
+    <view class="kpi-grid mt-md">
+      <view class="kpi-card">
+        <text class="kpi-val">{{kpi.streak}}</text>
+        <text class="kpi-label">连续打卡（天）</text>
+      </view>
+      <view class="kpi-card">
+        <text class="kpi-val">{{kpi.totalScore}}</text>
+        <text class="kpi-label">累计总分</text>
+      </view>
+      <view class="kpi-card">
+        <text class="kpi-val">{{kpi.monthScore}}</text>
+        <text class="kpi-label">本月得分</text>
+      </view>
+      <view class="kpi-card">
+        <text class="kpi-val">{{kpi.rate}}%</text>
+        <text class="kpi-label">30天打卡率</text>
+      </view>
+    </view>
+
+    <!-- 图1: 每日总得分趋势 -->
+    <view class="card mt-md">
+      <view class="flex-between">
+        <text class="title-md">每日总得分趋势</text>
+        <view class="seg">
+          <view class="seg-item {{trendRange === 30 ? 'seg-on' : ''}}" data-range="30" bindtap="setTrendRange">30天</view>
+          <view class="seg-item {{trendRange === 90 ? 'seg-on' : ''}}" data-range="90" bindtap="setTrendRange">90天</view>
+        </view>
+      </view>
+      <scroll-view scroll-x class="chart-scroll mt-sm">
+        <view class="line-chart" style="min-width:{{chart1.minWidth}}rpx;">
+          <view class="line-bar {{item.cls}}" wx:for="{{chart1.bars}}" wx:key="index" style="height:{{item.height}}rpx;"></view>
+        </view>
+        <view class="line-labels" style="min-width:{{chart1.minWidth}}rpx;">
+          <text class="line-label" wx:for="{{chart1.labels}}" wx:key="index">{{index % 7 === 0 ? item : ''}}</text>
+        </view>
+      </scroll-view>
+      <text class="caption mt-sm">黑色=净得分 · 粉色=净扣分 · 近 {{trendRange}} 天</text>
+    </view>
+
+    <!-- 图2: 模块占比 -->
+    <view class="card mt-md">
+      <text class="title-md mb-sm">模块余额占比（总 {{chart2Total}} 分）</text>
+      <view class="bar-chart">
+        <view class="bar-row" wx:for="{{chart2}}" wx:key="name">
+          <text class="bar-icon">{{item.icon}}</text>
+          <text class="bar-name">{{item.name}}</text>
+          <view class="bar-track">
+            <view class="bar-fill" style="width:{{item.value / chart2Total * 100}}%"></view>
+          </view>
+          <text class="bar-val">{{item.value}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 图3: 近7天热力 -->
+    <view class="card mt-md">
+      <text class="title-md mb-sm">近 7 天得分热力</text>
+      <scroll-view scroll-x class="chart-scroll">
+        <view class="heat-grid">
+          <view class="heat-row">
+            <text class="heat-blank"></text>
+            <text class="heat-hd" wx:for="{{chart3Labels}}" wx:key="index">{{item}}</text>
+          </view>
+          <view class="heat-row" wx:for="{{chart3}}" wx:key="name">
+            <text class="heat-name">{{item.icon}}</text>
+            <view class="heat-cell {{sc.cls}}" wx:for="{{item.cells}}" wx:key="index" wx:for-item="sc">
+              <text class="heat-val">{{sc.text}}</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+      <text class="caption mt-sm">深色=该模块近期高分 · 金色=中等 · 灰色=少量 · 空白=无</text>
+    </view>
+  </view>
+
+  <view style="height:48rpx"></view>
+</view>

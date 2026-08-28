@@ -1,0 +1,131 @@
+<!-- 饮食模块 — 三餐竖排 + 甜蜜狙击 -->
+<view class="page-container content-padded {{appSkinClass}}">
+
+  <view class="balance-card card mt-md">
+    <text class="bal-label">饮食账户</text>
+    <text class="bal-amount">{{balance}}</text>
+    <view class="bal-detail mt-sm">
+      <view class="bal-item"><text class="bal-item-label">今日利息</text><text class="bal-item-val text-gold">+{{yesterdayInterest}}</text></view>
+      <view class="bal-item"><text class="bal-item-label">累计收益</text><text class="bal-item-val">{{totalEarned >= 0 ? '+' : ''}}{{totalEarned}}</text></view>
+    </view>
+  </view>
+
+  <!-- ═══════════ 三餐 ═══════════ -->
+  <view class="card mt-md">
+    <text class="title-md mb-sm">今日餐食</text>
+    <text class="caption mb-sm">仅记录自主抉择餐食，食堂/应酬无需记录</text>
+
+    <view class="meal-row" wx:for="{{mealTypes}}" wx:key="key">
+      <view class="meal-info">
+        <text class="meal-icon">{{item.icon}}</text>
+        <text class="meal-name">{{item.label}}</text>
+        <!-- 已记录状态 -->
+        <view wx:if="{{meals.length > 0}}" wx:for="{{meals}}" wx:key="key" wx:for-item="m">
+          <text wx:if="{{m.key === item.key}}" class="meal-status {{m.status === 'eat' ? 'status-eat' : m.status === 'miss' ? 'status-miss' : 'status-gather'}}">
+            · {{m.label}} {{m.score !== 0 ? (m.score > 0 ? '+' : '') + m.score : ''}}
+          </text>
+        </view>
+      </view>
+      <view class="meal-actions">
+        <view class="meal-btn meal-btn-eat" data-type="{{item.key}}" data-action="eat" bindtap="onMealAction">吃了 +{{25}}</view>
+        <view class="meal-btn meal-btn-miss" data-type="{{item.key}}" data-action="miss" bindtap="onMealAction">没吃 {{-15}}</view>
+        <view class="meal-btn meal-btn-gather" data-type="{{item.key}}" data-action="gather" bindtap="onMealAction">有聚餐</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ═══════════ 甜蜜狙击 ═══════════ -->
+  <view class="card mt-md">
+    <text class="title-md mb-sm">甜蜜狙击计划</text>
+    <text class="caption mb-sm">狙击对象：奶茶、蛋糕、炸鸡、薯片、冰淇淋、巧克力……</text>
+
+    <view class="sweet-status-row">
+      <view>
+        <text class="body">今日状态</text>
+        <text class="body-sm ml-sm {{sweetFree ? 'text-gold' : ''}}">{{sweetFree ? '控糖成功 ✓' : '尚未控糖'}}</text>
+      </view>
+      <view class="btn {{sweetFree ? 'btn-outline' : 'btn-black'}}" bindtap="onToggleSweet" style="padding:14rpx 32rpx;font-size:24rpx;">
+        <text>{{sweetFree ? '摄入甜食 -15' : '控糖打卡 +20'}}</text>
+      </view>
+    </view>
+
+    <!-- 弹窗 — 选狙击对象 -->
+    <view wx:if="{{showSweetPicker}}" class="sweet-picker mt-md">
+      <text class="title-md mb-sm">选择了哪一样？</text>
+      <view class="sweet-target-grid">
+        <view class="sweet-target {{sweetPicked === item ? 'target-picked' : ''}}"
+          wx:for="{{sweetTargets}}" wx:key="*this"
+          data-target="{{item}}" bindtap="onPickSweetTarget">
+          <text>{{item}}</text>
+        </view>
+      </view>
+      <view class="flex-row mt-md">
+        <view class="btn btn-outline flex-1 mr-sm" bindtap="cancelSweetFail">再忍忍 +{{20}}</view>
+        <view class="btn btn-black flex-1" bindtap="confirmSweetFail">确认摄入 {{-15}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ═══════════ 健康知识库 ═══════════ -->
+  <view class="card mt-md">
+    <text class="title-md mb-sm">📗 优质健康食材清单</text>
+    <view wx:for="{{foodItems}}" wx:key="name" class="food-row">
+      <view class="food-icon">{{item.icon}}</view>
+      <text class="food-name">{{item.name}}</text>
+      <text class="food-desc">{{item.desc}}</text>
+    </view>
+  </view>
+
+  <!-- ═══════════ 月历 ═══════════ -->
+  <view class="card mt-md">
+    <view class="flex-between" bindtap="toggleCalendar">
+      <text class="title-md">{{expandCalendar ? monthLabel : '月历视图'}}</text>
+      <text class="caption">{{expandCalendar ? '收起 ▲' : '展开 ▼'}}</text>
+    </view>
+    <view class="collapse {{expandCalendar ? 'collapse-open' : ''}}">
+      <view class="flex-row" style="margin-top:16rpx;">
+        <text class="cal-hd">日</text><text class="cal-hd">一</text><text class="cal-hd">二</text>
+        <text class="cal-hd">三</text><text class="cal-hd">四</text><text class="cal-hd">五</text><text class="cal-hd">六</text>
+      </view>
+      <view class="flex-row" wx:for="{{monthWeeks}}" wx:key="index" wx:for-item="row">
+        <view class="cal-cl {{cell && cell.isToday ? 'cal-td' : ''}} {{cell && cell.status === 'done' ? 'cal-dn' : ''}} {{cell && cell.status === 'missed' && !cell.isPlaceholder ? 'cal-ms' : ''}}"
+          wx:for="{{row}}" wx:key="date" wx:for-item="cell"
+          data-cell="{{cell}}" bindtap="onCalendarTap">
+          <text wx:if="{{cell && cell.dateNum}}" class="cal-nm">{{cell.dateNum}}</text>
+          <text wx:if="{{cell && cell.statusIcon}}" class="cal-ic">{{cell.statusIcon}}</text>
+          <text wx:if="{{cell && cell.scoreText}}" class="cal-sc">{{cell.scoreText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ═══════════ 收益明细 ═══════════ -->
+  <view class="card mt-md">
+    <view class="flex-between" bindtap="toggleLedger">
+      <text class="title-md">收益明细</text>
+      <text class="caption">{{showLedger ? '收起 ▲' : '展开 ▼'}}</text>
+    </view>
+    <view class="collapse {{showLedger ? 'collapse-open' : ''}}">
+      <view wx:if="{{!ledger || ledger.length === 0}}" class="empty-state mt-sm"><text class="empty-state-text">还没有记录</text></view>
+      <view wx:else class="ld-list mt-sm">
+        <view class="ld-item" wx:for="{{ledger}}" wx:key="date">
+          <view class="ld-lf"><text class="ld-dt">{{item.date}}</text><text class="ld-sc {{item.score >= 0 ? 'text-gold' : ''}}">{{item.scoreText}}</text></view>
+          <view class="ld-rg"><text class="ld-in text-gold">利息 +{{item.interest}}</text><text class="ld-bl caption">{{item.balance}}</text></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ═══════════ 日详情弹窗 ═══════════ -->
+  <view class="modal-mask {{showDayDetail ? 'modal-show' : ''}}" bindtap="closeDayDetail"></view>
+  <view class="modal-popup {{showDayDetail ? 'modal-show' : ''}}">
+    <view class="modal-body dd-modal">
+      <text class="dd-date">{{dayDetail.dateLabel}}</text>
+      <view class="dd-row mt-md"><text class="dd-lb">得分</text><text class="dd-vl {{dayDetail.score >= 0 ? '' : 'sd-dn'}}">{{dayDetail.hasCheckin ? dayDetail.scoreText : '未打卡'}}</text></view>
+      <view class="dd-row mt-sm"><text class="dd-lb">当日利息</text><text class="dd-vl text-gold">{{dayDetail.interest > 0 ? '+' + dayDetail.interest : '0'}}</text></view>
+      <view class="dd-row mt-sm"><text class="dd-lb">本金变化</text><text class="dd-vl">{{dayDetail.balanceBefore}} → {{dayDetail.balanceAfter}}</text></view>
+      <view class="btn btn-black mt-lg" bindtap="closeDayDetail" style="width:100%">知道啦</view>
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,49 @@
+<!-- GAN健康 — 身体是第一本金 -->
+<view class="page-container {{appSkinClass}}">
+
+  <view class="page-header">
+    <view class="flex-between">
+      <view>
+        <text class="page-header-title">GAN健康</text>
+        <text class="page-header-subtitle">身体是第一本金</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="content-padded">
+    <!-- 4 模块卡片 2×2 网格 -->
+    <view class="mod-grid">
+      <view class="mod-card" wx:for="{{cards}}" wx:key="key" data-key="{{item.key}}" bindtap="goPage">
+        <text class="mod-icon">{{item.icon}}</text>
+        <text class="mod-name">{{item.name}}</text>
+        <text class="mod-balance">{{item.principal}} 分</text>
+        <text class="mod-interest text-gold">今日 +{{item.interest}}</text>
+      </view>
+    </view>
+
+    <!-- 维度总计 -->
+    <view class="dim-total card mt-md">
+      <view class="flex-between">
+        <text class="body">健康维度总计</text>
+        <text class="title-md">{{totalPrincipal}} 分</text>
+      </view>
+      <view class="flex-between mt-sm">
+        <text class="body-sm">今日总利息</text>
+        <text class="text-gold text-bold body">+{{totalInterest}}</text>
+      </view>
+    </view>
+
+    <!-- 本周达标 -->
+    <view class="card mt-md">
+      <view class="flex-between">
+        <text class="body">本周达标</text>
+        <text class="caption">{{weeklyGoalCount}} / 7 天</text>
+      </view>
+      <view class="progress-bar mt-sm">
+        <view class="progress-fill" style="width: {{weeklyGoalCount / 7 * 100}}%"></view>
+      </view>
+    </view>
+
+    <view style="height:48rpx"></view>
+  </view>
+</view>

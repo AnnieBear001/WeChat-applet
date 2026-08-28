@@ -1,0 +1,39 @@
+<!-- 兑换记录 — v2.0 -->
+<view class="page-container content-padded {{appSkinClass}}">
+  <view class="page-header">
+    <text class="page-header-title">兑换记录</text>
+    <text class="page-header-subtitle">你已经走过的成长之路</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading && logs.length === 0}}" class="empty-state mt-lg">
+    <text class="empty-state-icon">⏳</text>
+    <text class="empty-state-text">加载中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:elif="{{logs.length === 0}}" class="empty-state mt-lg">
+    <text class="empty-state-icon">🌱</text>
+    <text class="empty-state-text">还没有兑换记录\n坚持打卡积累成长币，来商城逛逛吧</text>
+  </view>
+
+  <!-- 记录列表 -->
+  <view wx:else class="redeem-list mt-md">
+    <view class="redeem-item" wx:for="{{logs}}" wx:key="id">
+      <text class="redeem-icon">{{item.icon}}</text>
+      <view class="redeem-info">
+        <text class="redeem-name">{{item.name}}</text>
+        <text class="redeem-date caption">{{item.date}}</text>
+      </view>
+      <text class="redeem-cost">-{{item.cost}}</text>
+
+      <!-- 可装备的显示状态 / 使用按钮 -->
+      <view wx:if="{{item.equippable && item.equipped}}" class="redeem-badge badge badge-gold">使用中</view>
+      <view wx:elif="{{item.equippable}}" class="badge badge-done" style="font-size:20rpx;"
+        data-gift-id="{{item.giftId}}" catchtap="onEquip">使用</view>
+      <view wx:else class="redeem-badge badge badge-gold">已生效</view>
+    </view>
+  </view>
+
+  <view style="height:48rpx"></view>
+</view>

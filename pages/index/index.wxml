@@ -1,0 +1,178 @@
+<!-- 首页 — 余额宝式资产卡片 + 今日待办 -->
+<view class="page-container {{appSkinClass}}">
+
+  <!-- ═══════════ 品牌区 ═══════════ -->
+  <view class="brand">
+    <view class="brand-g" bindtap="onGTap"><text class="brand-g-letter">G</text></view>
+    <text class="brand-cn">开干吧少女！</text>
+    <text class="brand-en">GAN</text>
+  </view>
+
+  <view class="content-padded">
+
+    <!-- ═══════════ 新用户空状态 ═══════════ -->
+    <view wx:if="{{isNewUser}}" class="welcome-card card mt-md">
+      <text class="welcome-icon">🌱</text>
+      <text class="welcome-title">欢迎来到开干吧少女！</text>
+      <text class="welcome-desc">经营健康、财富与爱，时间会给你复利</text>
+      <view class="btn btn-black mt-lg" bindtap="goHealth" style="width:80%;margin:0 auto;">开始今日打卡</view>
+    </view>
+
+    <!-- ═══════════ 资产卡片（余额宝样式） ═══════════ -->
+    <view wx:elif="{{!isNewUser}}" class="asset-card card mt-md">
+      <!-- 总额 -->
+      <text class="asset-label">总资产（分）</text>
+      <text class="asset-total">{{totalAssets}}</text>
+
+      <!-- 今日利息 + 累计收益 -->
+      <view class="asset-sub-row mt-sm">
+        <text class="asset-sub">今日利息 <text class="text-gold">+{{yesterdayEarned}}</text></text>
+        <text class="asset-sub">累计收益 <text class="text-gold">+{{cumulativeEarned}}</text></text>
+      </view>
+
+      <!-- 三条维度子卡（可点击） -->
+      <view class="asset-dim-row mt-md">
+        <view class="asset-dim-item" wx:for="{{dims}}" wx:key="key" data-dim="{{item.key}}" bindtap="{{item.key === 'health' ? 'goHealth' : item.key === 'wealth' ? 'goWealth' : 'goRelations'}}">
+          <view class="asset-dim-head">
+            <text class="asset-dim-icon">{{item.icon}}</text>
+            <text class="asset-dim-name">{{item.subtitle}}</text>
+          </view>
+          <text class="asset-dim-balance">{{item.principal}}</text>
+          <text class="asset-dim-interest text-gold">+{{item.interest}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ═══════════ 「要睡了吗」快捷入口 ═══════════ -->
+    <view wx:if="{{!isNewUser}}" class="sleep-entry mt-md" bindtap="goSleep">
+      <view class="sleep-entry-left">
+        <text class="sleep-entry-moon">🌙</text>
+        <view>
+          <text class="sleep-entry-title">要睡了吗？</text>
+          <text class="sleep-entry-sub">别熬夜，是对明天最大的投资</text>
+        </view>
+      </view>
+      <text class="sleep-entry-arrow">→</text>
+    </view>
+
+    <!-- ═══════════ 今日待办 ═══════════ -->
+    <view wx:if="{{!isNewUser}}" class="card mt-md">
+      <text class="title-md mb-sm">今日待办</text>
+
+      <!-- 已完成全部 -->
+      <view wx:if="{{allDone}}" class="all-done">
+        <text class="all-done-icon">🎉</text>
+        <text class="all-done-text">今日所有任务已完成！</text>
+        <text class="all-done-sub">明日再来，复利持续积累～</text>
+      </view>
+
+      <!-- 待办列表 -->
+      <view wx:else>
+        <view class="todo-item {{item.done ? 'todo-done' : ''}}"
+          wx:for="{{todoList}}" wx:key="key">
+          <view class="todo-left">
+            <text class="todo-icon">{{item.icon}}</text>
+            <text class="todo-name">{{item.name}}</text>
+          </view>
+          <view class="todo-btn {{item.done ? 'todo-btn-done' : 'todo-btn-go'}}"
+            data-url="{{item.url}}" bindtap="onTodoTap">
+            <text>{{item.btn}}</text>
+          </view>
+        </view>
+
+        <!-- 进度条 -->
+        <view class="todo-progress mt-md">
+          <view class="flex-between">
+            <text class="caption">已完成 {{todoDone}}/{{todoTotal}} 个任务</text>
+            <text class="caption">{{todoPercent}}%</text>
+          </view>
+          <view class="progress-bar mt-xs">
+            <view class="progress-fill" style="width: {{todoPercent}}%"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ═══════════ 月历（汇总） ═══════════ -->
+    <view wx:if="{{!isNewUser}}" class="card mt-md">
+      <view class="flex-between" bindtap="toggleCalendar">
+        <text class="title-md">{{expandCalendar ? monthLabel : '月历视图'}}</text>
+        <text class="caption">{{expandCalendar ? '收起 ▲' : '展开 ▼'}}</text>
+      </view>
+      <view class="collapse {{expandCalendar ? 'collapse-open' : ''}}">
+        <view class="flex-row" style="margin-top:16rpx;">
+          <text class="cal-hd">日</text><text class="cal-hd">一</text><text class="cal-hd">二</text>
+          <text class="cal-hd">三</text><text class="cal-hd">四</text><text class="cal-hd">五</text><text class="cal-hd">六</text>
+        </view>
+        <view class="flex-row" wx:for="{{monthWeeks}}" wx:key="index" wx:for-item="row">
+          <view class="cal-cl {{cell && cell.isToday ? 'cal-td' : ''}} {{cell && cell.hasActivity ? 'cal-dn' : ''}} {{cell && cell.status === 'missed' && !cell.isPlaceholder ? 'cal-ms' : ''}}"
+            wx:for="{{row}}" wx:key="date" wx:for-item="cell"
+            data-cell="{{cell}}" bindtap="onCalendarTap">
+            <text wx:if="{{cell && cell.dateNum}}" class="cal-nm">{{cell.dateNum}}</text>
+            <text wx:if="{{cell && cell.statusIcon}}" class="cal-ic">{{cell.statusIcon}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ═══════════ 收益明细（汇总） ═══════════ -->
+    <view wx:if="{{!isNewUser}}" class="card mt-md">
+      <view class="flex-between" bindtap="toggleLedger">
+        <text class="title-md">收益明细</text>
+        <text class="caption">{{showLedger ? '收起 ▲' : '展开 ▼'}}</text>
+      </view>
+      <view class="collapse {{showLedger ? 'collapse-open' : ''}}">
+        <view wx:if="{{!ledger || ledger.length === 0}}" class="empty-state mt-sm"><text class="empty-state-text">还没有记录</text></view>
+        <view wx:else class="ld-list mt-sm">
+          <view class="ld-item" wx:for="{{ledger}}" wx:key="date">
+            <view class="ld-lf"><text class="ld-dt">{{item.date}}</text><text class="ld-sc text-gold">{{item.hasActivity ? '有活动' : '利息滚动'}}</text></view>
+            <view class="ld-rg"><text class="ld-in text-gold">利息 +{{item.interest}}</text><text class="ld-bl caption">{{item.balance}}</text></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ═══════════ 日详情弹窗 ═══════════ -->
+    <view class="modal-mask {{showDayDetail ? 'modal-show' : ''}}" bindtap="closeDayDetail"></view>
+    <view class="modal-popup {{showDayDetail ? 'modal-show' : ''}}">
+      <view class="modal-body dd-modal">
+        <text class="dd-date">{{dayDetail.dateLabel}}</text>
+        <view class="dd-row mt-md"><text class="dd-lb">总余额变化</text><text class="dd-vl">{{dayDetail.balanceBefore}} → {{dayDetail.balanceAfter}}</text></view>
+        <view class="dd-row mt-sm"><text class="dd-lb">当日利息</text><text class="dd-vl text-gold">{{dayDetail.interest > 0 ? '+' + dayDetail.interest : '0'}}</text></view>
+        <view class="dd-row mt-sm"><text class="dd-lb">活动模块数</text><text class="dd-vl">{{dayDetail.score || 0}}</text></view>
+        <view class="btn btn-black mt-lg" bindtap="closeDayDetail" style="width:100%">知道啦</view>
+      </view>
+    </view>
+
+    <!-- ═══════════ 连胜 ═══════════ -->
+    <view wx:if="{{!isNewUser}}" class="streak-row mt-md" bindtap="goHealth">
+      <text class="streak-fire">🔥</text>
+      <text class="streak-text">已连续达标 <text class="text-bold">{{streakDays}}</text> 天</text>
+      <text class="streak-arrow">→</text>
+    </view>
+
+    <!-- ═══════════ 成长数据 ═══════════ -->
+    <view wx:if="{{!isNewUser}}" class="leader-row mt-sm" bindtap="goLeaderboard">
+      <text class="leader-icon">🏆</text>
+      <text class="leader-text">成长数据</text>
+      <text class="leader-arrow">→</text>
+    </view>
+
+  </view>
+
+  <!-- ═══════════ G 彩蛋 ═══════════ -->
+  <view class="modal-mask {{showEasterEgg ? 'modal-show' : ''}}" bindtap="closeEasterEgg"></view>
+  <view class="modal-popup {{showEasterEgg ? 'modal-show' : ''}}">
+    <view class="modal-body egg-body">
+      <view class="egg-g">G</view>
+      <text class="egg-title">三位一体核心定义</text>
+      <view wx:for="{{gMeanings}}" wx:key="w" class="egg-item">
+        <text class="egg-word">G = {{item.w}}</text>
+        <text class="egg-desc">{{item.d}}</text>
+      </view>
+      <view class="btn btn-black mt-lg" bindtap="closeEasterEgg" style="width:100%">知道啦</view>
+    </view>
+  </view>
+
+  <view style="height:48rpx"></view>
+</view>

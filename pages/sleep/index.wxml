@@ -1,0 +1,58 @@
+<!-- 要睡了吗？— 深色沉浸式快速打卡 -->
+<view class="sleep-page">
+
+  <view class="sleep-top">
+    <text class="sleep-label">今晚计划睡觉时间</text>
+    <picker mode="time" value="{{planTime}}" bindchange="onTimeChange">
+      <view class="sleep-time-display">
+        <text class="sleep-h">{{planHour < 10 ? '0' + planHour : planHour}}</text>
+        <text class="sleep-colon">:</text>
+        <text class="sleep-m">{{planMinute < 10 ? '0' + planMinute : planMinute}}</text>
+      </view>
+    </picker>
+    <text class="sleep-hint">点击修改</text>
+    <view wx:if="{{sleepDone}}" class="sleep-done-tag">
+      <text>今晚已记录 · {{sleepScore >= 0 ? '+' : ''}}{{sleepScore}} 分</text>
+    </view>
+  </view>
+
+  <view class="sleep-core">
+    <view class="sleep-btn {{sleepDone ? 'disabled' : ''}}" bindtap="onSleepNow">
+      <text class="sleep-btn-moon">🌙</text>
+      <text class="sleep-btn-text">我要睡了！</text>
+    </view>
+    <view class="sleep-skip" bindtap="onSkipSleep" wx:if="{{!sleepDone}}">
+      <text>今晚还有事 / 不想睡</text>
+    </view>
+  </view>
+
+  <view class="sleep-tips">
+    <view class="sleep-tips-head" bindtap="toggleTips">
+      <text>💤 入眠小贴士</text>
+      <text>{{expandTips ? '▲' : '▼'}}</text>
+    </view>
+    <view class="collapse {{expandTips ? 'collapse-open' : ''}}">
+      <view class="tips-card">
+        <text class="tips-title">4-7-8 呼吸法</text>
+        <text class="tips-text">① 吸气 4 秒 ② 屏息 7 秒 ③ 呼气 8 秒</text>
+        <text class="tips-text mt-xs">重复 3-4 次，帮助身心放松</text>
+      </view>
+      <view class="tips-card mt-sm">
+        <text class="tips-title">温馨提示</text>
+        <text class="tips-text">放下手机、调暗灯光、远离蓝光屏幕。给自己 15 分钟的放松过渡时间。</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="modal-mask {{showResult ? 'modal-show' : ''}}" bindtap="closeResult"></view>
+  <view class="modal-popup {{showResult ? 'modal-show' : ''}}">
+    <view class="modal-body result-modal">
+      <text class="result-icon">{{resultScore >= 0 ? '🎉' : '🌙'}}</text>
+      <text class="result-title">{{resultTitle}}</text>
+      <text class="result-desc">{{resultDesc}}</text>
+      <text class="result-change">今日本金：{{resultOld}} → {{resultNew}}</text>
+      <view class="btn btn-black mt-lg" bindtap="closeResult" style="width:100%">知道啦</view>
+    </view>
+  </view>
+
+</view>

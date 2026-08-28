@@ -1,0 +1,183 @@
+<!-- 个人中心 — v2.0 -->
+<view class="page-container content-padded {{appSkinClass}}">
+  <view class="mt-lg"></view>
+
+  <!-- 头像 + 昵称 -->
+  <view class="brand" style="padding-top:40rpx;">
+    <!-- 头像（可点击换图） -->
+    <view class="avatar-wrapper {{avatarFrameCss}}" bindtap="onAvatarTap">
+      <image wx:if="{{avatarUrl}}" class="user-avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="brand-g">
+        <text class="brand-g-letter">G</text>
+      </view>
+
+      <!-- 👑 皇冠挂在头像上方 -->
+      <text wx:if="{{avatarFrameId === 'frame_gold'}}" class="crown-icon">👑</text>
+    </view>
+
+    <text class="brand-cn">开干吧少女！</text>
+
+    <!-- 昵称 -->
+    <view class="nickname-wrap mt-sm" bindtap="onNicknameTap">
+      <text wx:if="{{!editingNickname && nickName}}" class="user-nickname">{{nickName}}</text>
+      <text wx:elif="{{!editingNickname && !nickName}}" class="user-nickname-placeholder">点击设置昵称</text>
+      <block wx:else>
+        <input class="nickname-input" value="{{nickName}}" type="nickname" placeholder="输入你的昵称"
+          focus="{{editingNickname}}" confirm-type="done"
+          bindinput="onNicknameInput" bindblur="onNicknameBlur" bindconfirm="onNicknameConfirm" maxlength="20" />
+      </block>
+    </view>
+
+    <text class="brand-en">GAN</text>
+    <text class="brand-total">总本金 {{totalPrincipal}}</text>
+  </view>
+
+  <!-- 连胜 -->
+  <view class="card mt-lg" style="text-align:center;">
+    <text class="title-lg">{{streakDays}} 天</text>
+    <text class="body-sm mt-xs">已连续达标 · 最长 {{longestStreak}} 天</text>
+    <text class="caption mt-xs">🛡 免死金牌 {{protection > 0 ? '剩余 ' + protection + ' 次' : '已使用'}}</text>
+  </view>
+
+  <!-- 成就徽章 -->
+  <view class="card mt-md">
+    <view class="flex-between mb-sm"><text class="title-md">成就徽章</text><text class="caption">{{achievements.length}}/{{allAchievements.length}}</text></view>
+    <view class="ach-grid">
+      <view class="ach-item {{achievements.indexOf(item.id) !== -1 ? 'ach-on' : 'ach-off'}}"
+        wx:for="{{allAchievements}}" wx:key="id" data-ach="{{item}}" bindtap="onAchTap">
+        <text class="ach-icon">{{item.icon}}</text>
+        <text class="ach-name">{{item.name}}</text>
+        <text class="ach-cond">{{item.days}}天</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 装备面板 -->
+  <view wx:if="{{ownedFrames.length > 0 || ownedSkins.length > 0}}" class="card-flush mt-md">
+    <view wx:if="{{ownedFrames.length > 0}}" class="menu-item" bindtap="onFrameBadgeTap">
+      <text class="menu-icon">🖼</text>
+      <text class="menu-text">头像框</text>
+      <text class="menu-hint">{{avatarFrameId ? '已装备' : ownedFrames.length + ' 个可用'}}</text>
+      <text class="menu-arrow">→</text>
+    </view>
+    <view wx:if="{{ownedFrames.length > 0 && ownedSkins.length > 0}}" class="divider"></view>
+    <view wx:if="{{ownedSkins.length > 0}}" class="menu-item" bindtap="onSkinBadgeTap">
+      <text class="menu-icon">🎨</text>
+      <text class="menu-text">背景皮肤</text>
+      <text class="menu-hint">{{avatarSkin ? '已应用' : ownedSkins.length + ' 个可用'}}</text>
+      <text class="menu-arrow">→</text>
+    </view>
+  </view>
+
+  <!-- 菜单 -->
+  <view class="card-flush mt-md">
+    <view class="menu-item" bindtap="goLeaderboard"><text class="menu-icon">🏆</text><text class="menu-text">成长数据</text><text class="menu-arrow">→</text></view>
+    <view class="divider"></view>
+    <view class="menu-item" bindtap="goShop"><text class="menu-icon">🛍️</text><text class="menu-text">成长商城</text><text class="menu-arrow">→</text></view>
+    <view class="divider"></view>
+    <view class="menu-item" bindtap="goRedeem"><text class="menu-icon">🎁</text><text class="menu-text">兑换记录</text><text class="menu-arrow">→</text></view>
+    <view class="divider"></view>
+    <view class="menu-item" bindtap="goAnalytics"><text class="menu-icon">📊</text><text class="menu-text">数据分析</text><text class="menu-arrow">→</text></view>
+    <view class="divider"></view>
+    <view class="menu-item" bindtap="goHistory"><text class="menu-icon">📅</text><text class="menu-text">历史记录</text><text class="menu-arrow">→</text></view>
+    <view class="divider"></view>
+    <view class="menu-item" bindtap="goAbout"><text class="menu-icon">ℹ️</text><text class="menu-text">关于我们</text><text class="menu-arrow">→</text></view>
+    <view class="divider"></view>
+    <view class="menu-item"><text class="menu-icon">👻</text><text class="menu-text">隐身模式</text><switch checked="{{rankingHidden}}" bindchange="toggleHidden" color="#000" style="transform:scale(0.8)"/></view>
+  </view>
+
+  <view class="reset-section mt-lg" bindtap="onResetTap">
+    <text class="reset-label">重新开始</text>
+    <text class="reset-hint">清除所有数据，回归初始状态</text>
+  </view>
+
+  <text class="caption mt-lg" style="display:block;text-align:center;">经营健康、财富与爱，时间会给你复利。</text>
+  <view style="height:48rpx"></view>
+
+  <!-- ═══════════════ 弹窗 ═══════════════ -->
+
+  <!-- 头像框选择器 -->
+  <view class="modal-mask {{showFramePicker ? 'modal-show' : ''}}" bindtap="closeFramePicker"></view>
+  <view class="modal-popup {{showFramePicker ? 'modal-show' : ''}}">
+    <view class="modal-body picker-body">
+      <text class="picker-title">选择头像框</text>
+      <view wx:if="{{ownedFrames.length === 0}}" class="picker-empty">还没有头像框，去商城兑换吧</view>
+      <view wx:else class="picker-grid">
+        <view class="picker-item {{avatarFrameId === item.id ? 'picker-active' : ''}}"
+          wx:for="{{ownedFrames}}" wx:key="id" data-id="{{item.id}}" bindtap="selectFrame">
+          <text class="picker-icon">{{item.icon}}</text>
+          <text class="picker-name">{{item.name}}</text>
+          <text wx:if="{{avatarFrameId === item.id}}" class="picker-check">✓ 使用中</text>
+          <text wx:else class="picker-action">点击使用</text>
+        </view>
+        <view wx:if="{{avatarFrameId}}" class="picker-item picker-unset" data-id="{{avatarFrameId}}" bindtap="selectFrame">
+          <text class="picker-icon">🚫</text>
+          <text class="picker-name">卸下头像框</text>
+          <text class="picker-action">恢复默认</text>
+        </view>
+      </view>
+      <view class="btn btn-black mt-lg" bindtap="closeFramePicker" style="width:100%">完成</view>
+    </view>
+  </view>
+
+  <!-- 皮肤选择器 -->
+  <view class="modal-mask {{showSkinPicker ? 'modal-show' : ''}}" bindtap="closeSkinPicker"></view>
+  <view class="modal-popup {{showSkinPicker ? 'modal-show' : ''}}">
+    <view class="modal-body picker-body">
+      <text class="picker-title">选择背景皮肤</text>
+      <view wx:if="{{ownedSkins.length === 0}}" class="picker-empty">还没有皮肤，去商城兑换吧</view>
+      <view wx:else class="picker-grid">
+        <view class="picker-item {{avatarSkin === item.id ? 'picker-active' : ''}}"
+          wx:for="{{ownedSkins}}" wx:key="id" data-id="{{item.id}}" bindtap="selectSkin">
+          <text class="picker-icon">{{item.icon}}</text>
+          <text class="picker-name">{{item.name}}</text>
+          <text wx:if="{{avatarSkin === item.id}}" class="picker-check">✓ 使用中</text>
+          <text wx:else class="picker-action">点击使用</text>
+        </view>
+        <view wx:if="{{avatarSkin}}" class="picker-item picker-unset" data-id="{{avatarSkin}}" bindtap="selectSkin">
+          <text class="picker-icon">🔄</text>
+          <text class="picker-name">恢复默认皮肤</text>
+          <text class="picker-action">点击恢复</text>
+        </view>
+      </view>
+      <view class="btn btn-black mt-lg" bindtap="closeSkinPicker" style="width:100%">完成</view>
+    </view>
+  </view>
+
+  <!-- 重置确认弹窗 -->
+  <view class="modal-mask {{showResetConfirm ? 'modal-show' : ''}}" bindtap="cancelReset"></view>
+  <view class="modal-popup {{showResetConfirm ? 'modal-show' : ''}}">
+    <view class="modal-body reset-modal">
+      <text class="reset-modal-icon">🔄</text>
+      <text class="reset-modal-title">确认重新开始？</text>
+      <text class="reset-modal-desc">将清除你的全部数据，包括本金、利息、连胜、成就，所有账户恢复初始状态。</text>
+      <text class="reset-modal-warn">此操作不可恢复</text>
+      <view class="flex-row mt-lg" style="width:100%;">
+        <view class="btn btn-outline flex-1 mr-sm" bindtap="cancelReset">再想想</view>
+        <view class="btn btn-black flex-1" bindtap="confirmReset">确认重置</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 重置完成弹窗 -->
+  <view class="modal-mask {{showResetDone ? 'modal-show' : ''}}" bindtap="closeResetDone"></view>
+  <view class="modal-popup {{showResetDone ? 'modal-show' : ''}}">
+    <view class="modal-body reset-modal">
+      <text class="reset-modal-icon">🌱</text>
+      <text class="reset-modal-title">已重置</text>
+      <text class="reset-modal-desc">所有数据已清除，本金恢复初始值，一切重新开始。</text>
+      <text class="reset-modal-encourage">不等待、不拖延、不内耗。GAN就完了 👊</text>
+      <view class="btn btn-black mt-lg" bindtap="closeResetDone" style="width:100%;">开干</view>
+    </view>
+  </view>
+
+  <!-- 彩蛋 -->
+  <view class="modal-mask {{showEasterEgg ? 'modal-show' : ''}}" bindtap="closeEgg"></view>
+  <view class="modal-popup {{showEasterEgg ? 'modal-show' : ''}}">
+    <view class="modal-body egg-body">
+      <view class="egg-g">G</view><text class="egg-title">三位一体核心定义</text>
+      <view wx:for="{{gMeanings}}" wx:key="w" class="egg-item"><text class="egg-word">G = {{item.w}}</text><text class="egg-desc">{{item.d}}</text></view>
+      <view class="btn btn-black mt-lg" bindtap="closeEgg" style="width:100%">知道啦</view>
+    </view>
+  </view>
+</view>

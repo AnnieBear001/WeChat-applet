@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { margin: 0; background: #eee; display: flex; justify-content: center; align-items: center; height: 100vh; }
+  .brand-g {
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: #000;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brand-g::after {
+    content: '';
+    position: absolute;
+    top: 32px;
+    right: -12px;
+    width: 76px;
+    height: 76px;
+    background: #FFF;
+    border-radius: 0 76px 0 0;
+    transform: rotate(-15deg);
+  }
+  .brand-g-letter {
+    font-family: 'Times New Roman', serif;
+    font-size: 128px;
+    font-weight: 700;
+    color: #FFF;
+    margin-left: -12px;
+  }
+</style>
+</head>
+<body>
+  <div class="brand-g">
+    <div class="brand-g-letter">G</div>
+  </div>
+  <script>
+    // 用 Canvas 导出
+    setTimeout(function() {
+      var el = document.querySelector('.brand-g');
+      var rect = el.getBoundingClientRect();
+      // 使用 html2canvas 思路 - 但这里我们直接用 fetch 发送截图
+    }, 500);
+  </script>
+</body>
+</html>

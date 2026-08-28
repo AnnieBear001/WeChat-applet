@@ -1,0 +1,142 @@
+<!-- 睡眠模块 — 余额宝卡片 + 打卡 + 月历 + 收益明细 -->
+<view class="page-container {{appSkinClass}}">
+
+  <view class="content-padded">
+
+    <!-- ═══════════ 余额宝卡片 ═══════════ -->
+    <view class="balance-card card mt-md">
+      <text class="bal-label">睡眠账户</text>
+      <text class="bal-amount">{{balance}}</text>
+      <view class="bal-detail mt-sm">
+        <view class="bal-item">
+          <text class="bal-item-label">今日利息</text>
+          <text class="bal-item-val text-gold">+{{yesterdayInterest}}</text>
+        </view>
+        <view class="bal-item">
+          <text class="bal-item-label">累计收益</text>
+          <text class="bal-item-val">{{totalEarned >= 0 ? '+' : ''}}{{totalEarned}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ═══════════ 今晚计划 ═══════════ -->
+    <view class="card mt-md">
+      <view class="flex-between">
+        <view>
+          <text class="body-sm">今晚计划</text>
+          <view class="flex-row mt-xs">
+            <text class="title-lg">{{planTime}}</text>
+            <text class="body-sm ml-sm">入睡 · 睡 {{duration}}h</text>
+          </view>
+          <text class="caption mt-xs">建议起床：{{wakeTime}}</text>
+        </view>
+        <view class="btn btn-outline" bindtap="goPlan" style="padding: 14rpx 28rpx; font-size: 24rpx;">修改计划</view>
+      </view>
+    </view>
+
+    <!-- ═══════════ 打卡按钮 ═══════════ -->
+    <view class="card mt-md">
+      <view wx:if="{{sleepDone}}" class="flex-between">
+        <text class="body">今晚已记录</text>
+        <text class="body-sm {{sleepScore >= 0 ? 'text-gold' : ''}}">{{sleepScore >= 0 ? '+' : ''}}{{sleepScore}} 分</text>
+      </view>
+      <view wx:else class="checkin-btns">
+        <view class="btn btn-black flex-1 mr-sm" bindtap="onCheckIn" data-type="sleep">
+          <text>我要睡了！</text>
+        </view>
+        <view class="btn btn-outline flex-1" bindtap="onCheckIn" data-type="skip">
+          <text>今晚还有事</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- ═══════════ 月历 ═══════════ -->
+    <view class="card mt-md">
+      <view class="flex-between" bindtap="toggleCalendar">
+        <text class="title-md">{{expandCalendar ? monthLabel : '月历视图'}}</text>
+        <text class="caption">{{expandCalendar ? '收起 ▲' : '展开 ▼'}}</text>
+      </view>
+      <view class="collapse {{expandCalendar ? 'collapse-open' : ''}}">
+        <view class="cal-row cal-head mt-sm">
+          <text class="cal-head-cell">日</text><text class="cal-head-cell">一</text><text class="cal-head-cell">二</text>
+          <text class="cal-head-cell">三</text><text class="cal-head-cell">四</text><text class="cal-head-cell">五</text><text class="cal-head-cell">六</text>
+        </view>
+        <view class="cal-row" wx:for="{{monthWeeks}}" wx:key="index" wx:for-item="row">
+          <view class="cal-cell {{cell && cell.isToday ? 'cal-today' : ''}} {{cell && cell.status === 'done' ? 'cal-done' : ''}} {{cell && cell.status === 'missed' && !cell.isPlaceholder ? 'cal-miss' : ''}}"
+            wx:for="{{row}}" wx:key="date" wx:for-item="cell"
+            data-cell="{{cell}}" bindtap="onCalendarTap">
+            <text wx:if="{{cell && cell.dateNum}}" class="cal-num">{{cell.dateNum}}</text>
+            <text wx:if="{{cell && cell.statusIcon}}" class="cal-icon">{{cell.statusIcon}}</text>
+            <text wx:else></text>
+            <text wx:if="{{cell && cell.scoreText}}" class="cal-score">{{cell.scoreText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- ═══════════ 收益明细 ═══════════ -->
+    <view class="card mt-md">
+      <view class="flex-between" bindtap="toggleLedger">
+        <text class="title-md">收益明细</text>
+        <text class="caption">{{showLedger ? '收起 ▲' : '展开 ▼'}}</text>
+      </view>
+      <view class="collapse {{showLedger ? 'collapse-open' : ''}}">
+        <view wx:if="{{ledger.length === 0}}" class="empty-state mt-sm">
+          <text class="empty-state-text">还没有睡眠记录</text>
+        </view>
+        <view wx:else class="ledger-list mt-sm">
+          <view class="ledger-item" wx:for="{{ledger}}" wx:key="date">
+            <view class="ledger-left">
+              <text class="ledger-date">{{item.date}}</text>
+              <text wx:if="{{item.hasCheckin}}" class="ledger-detail {{item.score >= 0 ? 'text-gold' : ''}}">{{item.scoreText}}</text>
+              <text wx:else class="ledger-no-checkin caption">—</text>
+            </view>
+            <view class="ledger-right">
+              <text wx:if="{{item.interest > 0}}" class="ledger-interest text-gold">利息 +{{item.interest}}</text>
+              <text class="ledger-balance caption">{{item.balance}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view style="height:48rpx"></view>
+  </view>
+
+  <!-- ═══════════ 日详情弹窗 ═══════════ -->
+  <view class="modal-mask {{showDayDetail ? 'modal-show' : ''}}" bindtap="closeDayDetail"></view>
+  <view class="modal-popup {{showDayDetail ? 'modal-show' : ''}}">
+    <view class="modal-body day-detail-modal">
+      <text class="day-detail-date">{{dayDetail.dateLabel}}</text>
+      <view class="day-detail-row mt-md">
+        <text class="day-detail-label">得分</text>
+        <text class="day-detail-val {{dayDetail.score >= 0 ? '' : 'score-down'}}">{{dayDetail.hasCheckin ? dayDetail.scoreText : '未打卡'}}</text>
+      </view>
+      <view class="day-detail-row mt-sm">
+        <text class="day-detail-label">当日利息</text>
+        <text class="day-detail-val text-gold">{{dayDetail.interest > 0 ? '+' + dayDetail.interest : '0'}}</text>
+      </view>
+      <view class="day-detail-row mt-sm">
+        <text class="day-detail-label">本金变化</text>
+        <text class="day-detail-val">{{dayDetail.balanceBefore}} → {{dayDetail.balanceAfter}}</text>
+      </view>
+      <view class="btn btn-black mt-lg" bindtap="closeDayDetail" style="width:100%">知道啦</view>
+    </view>
+  </view>
+
+  <!-- ═══════════ 打卡结果弹窗 ═══════════ -->
+  <view class="modal-mask {{showCheckModal ? 'modal-show' : ''}}" bindtap="closeCheckModal"></view>
+  <view class="modal-popup {{showCheckModal ? 'modal-show' : ''}}">
+    <view class="modal-body check-modal">
+      <text class="check-modal-icon">{{checkScore >= 0 ? '🎉' : '🌙'}}</text>
+      <text class="check-modal-title">{{checkTitle}}</text>
+      <text class="check-modal-desc">{{checkDesc}}</text>
+      <text class="check-modal-change body-sm mt-md">
+        今日本金：{{checkOld}} → <text class="text-bold">{{checkNew}}</text>
+      </text>
+      <text class="caption mt-xs">预计明日利息：+{{checkOld > 0 ? checkOld * 0.004 : 0}}</text>
+      <view class="btn btn-black mt-lg" bindtap="closeCheckModal" style="width:100%">知道啦</view>
+    </view>
+  </view>
+
+</view>
